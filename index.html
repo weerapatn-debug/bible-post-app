@@ -716,14 +716,15 @@
       ctx.shadowOffsetX = 2 * fontScale;
       ctx.shadowOffsetY = 2 * fontScale;
 
-      // Word Wrap Text Logic
+      // Word & Character Wrap Text Logic (Guarantees no overflow)
       ctx.font = `500 ${actualFontSize}px '${fontFamily}', sans-serif`;
       const maxTextWidth = w * 0.82;
       const lines = getWrappedLines(ctx, verseText, maxTextWidth);
 
-      // Vertical Center Alignment
+      // Vertical Center Alignment with Safe Top Boundary
       const totalTextHeight = lines.length * lineHeight + (70 * fontScale);
-      let startY = (h - totalTextHeight) / 2 + (actualFontSize / 2);
+      const minStartY = 120 * fontScale;
+      let startY = Math.max(minStartY, (h - totalTextHeight) / 2 + (actualFontSize / 2));
 
       // Text Alignment X
       let startX = w / 2;
@@ -765,23 +766,58 @@
       updateCaptionPreview();
     }
 
-    // Canvas Helper: Word Wrapping for Thai Language
+    // Canvas Helper: Split Thai Text into Grapheme Clusters (Preserving Base + Vowel/Tone Marks)
+    function getGraphemes(str) {
+      if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+        const segmenter = new Intl.Segmenter('th', { granularity: 'grapheme' });
+        return Array.from(segmenter.segment(str), s => s.segment);
+      }
+      return str.match(/[\u0E00-\u0E7F][\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]*|[^\u0E00-\u0E7F]/g) || Array.from(str);
+    }
+
+    // Canvas Helper: Word & Character Wrapping (Guarantees Text Fits Image Boundaries)
     function getWrappedLines(context, text, maxWidth) {
+      if (!text) return [];
       const words = text.split(' ');
       const lines = [];
-      let currentLine = words[0] || "";
+      let currentLine = "";
 
-      for (let i = 1; i < words.length; i++) {
+      for (let i = 0; i < words.length; i++) {
         const word = words[i];
-        const width = context.measureText(currentLine + " " + word).width;
-        if (width < maxWidth) {
-          currentLine += " " + word;
+        if (!word) continue;
+
+        const wordWidth = context.measureText(word).width;
+
+        if (wordWidth > maxWidth) {
+          // If a word or single chunk exceeds maxWidth, break character by character
+          if (currentLine) {
+            lines.push(currentLine);
+            currentLine = "";
+          }
+          const chars = getGraphemes(word);
+          for (let char of chars) {
+            const testLine = currentLine + char;
+            if (context.measureText(testLine).width <= maxWidth) {
+              currentLine = testLine;
+            } else {
+              if (currentLine) lines.push(currentLine);
+              currentLine = char;
+            }
+          }
         } else {
-          lines.push(currentLine);
-          currentLine = word;
+          // Normal word fitting
+          const testLine = currentLine ? (currentLine + " " + word) : word;
+          if (context.measureText(testLine).width <= maxWidth) {
+            currentLine = testLine;
+          } else {
+            if (currentLine) lines.push(currentLine);
+            currentLine = word;
+          }
         }
       }
-      lines.push(currentLine);
+      if (currentLine) {
+        lines.push(currentLine);
+      }
       return lines;
     }
 
