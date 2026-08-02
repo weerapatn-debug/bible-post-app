@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เครื่องมือสร้างภาพข้อพระคัมภีร์พร้อมแบ็คกราวด์อัตโนมัติรายวัน</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Kanit:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Prompt:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Sarabun:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+    <!-- html2canvas for image generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        prompt: ['Prompt', 'sans-serif'],
+                        sarabun: ['Sarabun', 'sans-serif'],
+                        charm: ['Charm', 'cursive'],
+                        kanit: ['Kanit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .font-charm { font-family: 'Charm', cursive; }
+        .font-prompt { font-family: 'Prompt', sans-serif; }
+        .font-sarabun { font-family: 'Sarabun', sans-serif; }
+        .font-kanit { font-family: 'Kanit', sans-serif; }
+        
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        .card-preview {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-prompt min-h-screen pb-12 antialiased">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl font-bold border border-amber-500/30 shadow-lg shadow-amber-500/10">
+                    ✝️
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-white tracking-wide flex items-center gap-2">
+                        ระบบโพสต์ข้อพระคัมภีร์รายวัน 
+                        <span id="date-badge" class="text-xs bg-amber-500/20 text-amber-300 font-medium px-2.5 py-0.5 rounded-full border border-amber-500/30 flex items-center gap-1">
+                            <i class="fa-regular fa-calendar-check"></i> อัตโนมัติตามวัน
+                        </span>
+                    </h1>
+                    <p class="text-xs text-slate-400">สุ่มเลือกข้อพระคัมภีร์และแบ็คกราวด์ให้อัตโนมัติในทุกๆ วันเวลา 08:00 น.</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="loadTodayVerse()" class="bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 px-3.5 py-2 rounded-lg text-xs font-medium transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> ดึงข้อประจำวันนี้
+                </button>
+                <button id="btn-copy-caption" onclick="copyCaption()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-lg text-xs font-medium transition flex items-center gap-2 border border-slate-700 active:scale-95">
+                    <i class="fa-regular fa-copy text-amber-400"></i> คัดลอกแคปชัน
+                </button>
+                <button id="btn-download" onclick="downloadGraphic()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-lg text-xs transition flex items-center gap-2 shadow-lg shadow-amber-500/20 active:scale-95">
+                    <i class="fa-solid fa-download"></i> ดาวน์โหลดรูปภาพ
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <!-- Controls Section (Left Side) -->
+        <section class="lg:col-span-5 space-y-6 bg-slate-950/60 p-6 rounded-2xl border border-slate-800 h-fit shadow-xl">
+            
+            <div class="flex justify-between items-center border-b border-slate-800 pb-4">
+                <h2 class="text-lg font-semibold text-amber-400 flex items-center gap-2">
+                    <i class="fa-solid fa-sliders"></i> ปรับแต่งรูปภาพและข้อความ
+                </h2>
+                <div class="flex items-center gap-2">
+                    <button onclick="randomizeVerse()" class="text-xs text-amber-300 hover:text-amber-200 bg-amber-500/10 px-2.5 py-1 rounded border border-amber-500/20 transition flex items-center gap-1">
+                        <i class="fa-solid fa-shuffle"></i> สุ่มข้ออื่น
+                    </button>
+                    <button onclick="resetToDefault()" class="text-xs text-slate-400 hover:text-amber-300 transition flex items-center gap-1">
+                        <i class="fa-solid fa-rotate-left"></i> รีเซ็ต
+                    </button>
+                </div>
+            </div>
+
+            <!-- Auto Selection Banner -->
+            <div class="bg-gradient-to-r from-amber-500/10 via-slate-900 to-amber-500/5 border border-amber-500/20 p-3.5 rounded-xl flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-calendar-day"></i>
+                </div>
+                <div class="text-xs">
+                    <p class="font-semibold text-amber-300" id="today-date-text">วันที่ปัจจุบัน</p>
+                    <p class="text-slate-400">ระบบคัดสรรข้อพระคัมภีร์ที่เหมาะสมให้อัตโนมัติเรียบร้อยแล้ว</p>
+                </div>
+            </div>
+
+            <!-- Preset Scripture Selector -->
+            <div>
+                <label class="block text-sm font-medium text-slate-300 mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-book-bible text-amber-400"></i> เลือกข้อพระคัมภีร์ในคลัง (20+ รายการ)
+                </label>
+                <select id="verse-preset" onchange="loadPresetVerse(this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm text-slate-200 focus:outline-none focus:border-amber-500 transition cursor-pointer">
+                    <!-- Populated by JS -->
+                </select>
+            </div>
+
+            <!-- Verse Text Inputs -->
+            <div class="space-y-4 border-t border-slate-800 pt-4">
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1 font-medium">อ้างอิงข้อพระคัมภีร์</label>
+                    <input type="text" id="input-ref" value="" oninput="updateCard()" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-sm text-amber-300 font-semibold focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1 font-medium">เนื้อหาข้อพระคัมภีร์ (แสดงบนรูปภาพ)</label>
+                    <textarea id="input-verse" rows="3" oninput="updateCard()" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-sm text-slate-200 focus:outline-none focus:border-amber-500 leading-relaxed"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1 font-medium">ข้อความหนุนใจสั้นๆ (แสดงด้านล่างรูป)</label>
+                    <input type="text" id="input-subtext" value="" oninput="updateCard()" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-sm text-slate-300 focus:outline-none focus:border-amber-500">
+                </div>
+            </div>
+
+            <!-- Background Style Picker -->
+            <div class="border-t border-slate-800 pt-4 space-y-3">
+                <div class="flex justify-between items-center">
+                    <label class="block text-sm font-medium text-slate-300">เลือกภาพแบ็คกราวด์ (Background)</label>
+                    <label for="bg-file-input" class="text-xs text-amber-400 hover:text-amber-300 cursor-pointer flex items-center gap-1 font-medium">
+                        <i class="fa-solid fa-upload"></i> อัปโหลดรูปเอง
+                    </label>
+                    <input type="file" id="bg-file-input" accept="image/*" onchange="handleFileUpload(event)" class="hidden">
+                </div>
+
+                <div class="grid grid-cols-4 gap-2.5" id="bg-options">
+                    <!-- Dynamic BG choices -->
+                </div>
+            </div>
+
+            <!-- Overlay & Text Styling Controls -->
+            <div class="border-t border-slate-800 pt-4 space-y-4">
+                <div>
+                    <div class="flex justify-between text-xs text-slate-400 mb-1">
+                        <span>เงาพื้นหลังเข้ม (Dark Overlay)</span>
+                        <span id="overlay-value" class="text-amber-400 font-medium">50%</span>
+                    </div>
+                    <input type="range" id="overlay-opacity" min="0" max="90" value="50" oninput="updateCard()" class="w-full accent-amber-500 cursor-pointer">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">รูปแบบฟอนต์</label>
+                        <select id="font-style" onchange="updateCard()" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-slate-200 focus:outline-none focus:border-amber-500">
+                            <option value="font-prompt">Prompt (อ่านง่าย/ทันสมัย)</option>
+                            <option value="font-charm">Charm (อ่อนช้อย/วิจิตร)</option>
+                            <option value="font-kanit">Kanit (เด่นชัด/มีพลัง)</option>
+                            <option value="font-sarabun">Sarabun (ทางการ/เรียบหรู)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">ขนาดตัวอักษร</label>
+                        <select id="font-size" onchange="updateCard()" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-slate-200 focus:outline-none focus:border-amber-500">
+                            <option value="text-base sm:text-lg">ขนาดเล็ก</option>
+                            <option value="text-lg sm:text-xl" selected>ขนาดปกติ</option>
+                            <option value="text-xl sm:text-2xl">ขนาดใหญ่</option>
+                            <option value="text-2xl sm:text-3xl">ขนาดใหญ่พิเศษ</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">การจัดวางข้อความ</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="setTextAlign('text-left')" id="align-left" class="py-1.5 bg-slate-900 border border-slate-700 text-slate-400 rounded text-xs"><i class="fa-solid fa-align-left"></i> ชิดซ้าย</button>
+                        <button onclick="setTextAlign('text-center')" id="align-center" class="py-1.5 bg-amber-500/20 border border-amber-500/50 text-amber-300 rounded text-xs font-medium"><i class="fa-solid fa-align-center"></i> กึ่งกลาง</button>
+                        <button onclick="setTextAlign('text-right')" id="align-right" class="py-1.5 bg-slate-900 border border-slate-700 text-slate-400 rounded text-xs"><i class="fa-solid fa-align-right"></i> ชิดขวา</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aspect Ratio Selector -->
+            <div class="border-t border-slate-800 pt-4">
+                <label class="block text-xs text-slate-400 mb-2 font-medium">อัตราส่วนรูปภาพ (Aspect Ratio)</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="setAspectRatio('aspect-square')" id="ratio-square" class="py-2 bg-amber-500/20 text-amber-300 border border-amber-500/50 rounded-lg text-xs font-medium flex items-center justify-center gap-1">
+                        <i class="fa-regular fa-square"></i> 1:1 (จัตุรัส)
+                    </button>
+                    <button onclick="setAspectRatio('aspect-video')" id="ratio-video" class="py-2 bg-slate-900 text-slate-400 border border-slate-700 rounded-lg text-xs font-medium flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-tv"></i> 16:9 (แนวนอน)
+                    </button>
+                    <button onclick="setAspectRatio('aspect-story')" id="ratio-story" class="py-2 bg-slate-900 text-slate-400 border border-slate-700 rounded-lg text-xs font-medium flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-mobile-screen"></i> 9:16 (สตอรี่)
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Preview Section (Right Side) -->
+        <section class="lg:col-span-7 flex flex-col items-center justify-start space-y-6">
+            
+            <div class="w-full flex justify-between items-center text-sm text-slate-400 px-1">
+                <span class="flex items-center gap-2 font-medium"><i class="fa-solid fa-eye text-amber-400"></i> ตัวอย่างภาพกราฟิกประจำวัน (Live Preview)</span>
+                <span class="text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-1 rounded-full flex items-center gap-1">
+                    <i class="fa-solid fa-circle text-[8px] animate-pulse"></i> พร้อมใช้งาน
+                </span>
+            </div>
+
+            <!-- The Image Graphic Card to be Rendered -->
+            <div id="card-wrapper" class="w-full max-w-lg flex justify-center items-center">
+                <div id="post-card" class="card-preview relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl flex flex-col justify-between p-8 sm:p-10 text-white select-none bg-cover bg-center border border-white/10" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80');">
+                    
+                    <!-- Dark Gradient Overlay -->
+                    <div id="card-overlay" class="absolute inset-0 bg-black/50 transition-all duration-200"></div>
+
+                    <!-- Top Branding/Header on Image -->
+                    <div class="relative z-10 flex justify-between items-center border-b border-white/20 pb-3">
+                        <div class="flex items-center gap-2 text-amber-300 font-semibold text-xs tracking-wider uppercase">
+                            <span>✨ พระคำภีร์หนุนใจประจำวัน</span>
+                        </div>
+                        <span class="text-[11px] text-white/80 font-light tracking-wide" id="card-date-stamp">08:00 AM</span>
+                    </div>
+
+                    <!-- Center Bible Verse Text -->
+                    <div id="card-text-container" class="relative z-10 my-auto text-center space-y-4 px-2">
+                        <p id="card-verse-text" class="font-prompt text-lg sm:text-xl font-medium leading-relaxed drop-shadow-md text-slate-100">
+                            <!-- Verse Text -->
+                        </p>
+                        
+                        <div class="inline-block">
+                            <h3 id="card-ref-text" class="font-prompt text-amber-300 text-sm sm:text-base font-bold tracking-wide bg-black/40 backdrop-blur-md px-4 py-1.5 rounded-full border border-amber-400/30 shadow-lg">
+                                <!-- Ref Text -->
+                            </h3>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Inspiration Subtext -->
+                    <div class="relative z-10 text-center border-t border-white/20 pt-3">
+                        <p id="card-subtext" class="text-xs sm:text-sm text-slate-200 font-light italic opacity-90 drop-shadow">
+                            <!-- Subtext -->
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FB Caption Preview Text Box -->
+            <div class="w-full max-w-lg bg-slate-950/80 p-5 rounded-2xl border border-slate-800 space-y-3 shadow-lg">
+                <div class="flex justify-between items-center text-xs text-slate-400">
+                    <span class="font-semibold text-slate-300 flex items-center gap-2">
+                        <i class="fa-brands fa-facebook text-blue-400 text-sm"></i> แคปชันสำหรับคัดลอกลง Facebook (จัดรูปแบบเรียบร้อย):
+                    </span>
+                    <button onclick="copyCaption()" class="text-amber-400 hover:text-amber-300 cursor-pointer flex items-center gap-1 font-medium bg-amber-500/10 px-2.5 py-1 rounded-md border border-amber-500/20 transition">
+                        <i class="fa-regular fa-copy"></i> คัดลอกแคปชัน
+                    </button>
+                </div>
+                <div id="caption-preview-text" class="text-xs text-slate-300 bg-slate-900 p-4 rounded-xl leading-relaxed whitespace-pre-line font-sarabun border border-slate-800 select-all">
+                    <!-- Generated Caption Text -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-amber-500 text-slate-950 px-5 py-3 rounded-xl font-bold text-sm shadow-2xl transition-all duration-300 transform translate-y-20 opacity-0 flex items-center gap-2 z-50">
+        <i class="fa-solid fa-circle-check text-lg"></i> <span id="toast-message">คัดลอกแคปชันเรียบร้อยแล้ว!</span>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Expanded Database of Verses for Automatic Daily Rotation
+        const presets = [
+            {
+                ref: "สดุดี 118:24",
+                verse: `"นี่คือวันที่พระยาห์เวห์ได้ทรงสร้าง ขอให้เราเปรมปรีดิ์และยินดีในวันนี้นั้น"`,
+                subtext: "ต้อนรับเช้าวันใหม่ด้วยจิตใจที่เปรมปรีดิ์และขอบคุณในพระพรของพระเจ้า 🌅✨",
+                hashtags: "#สดุดี118 #ข้อพระคัมภีร์ประจำวัน #เช้าวันใหม่ #คำหนุนใจ # VerseOfTheDay #คริสเตียน"
+            },
+            {
+                ref: "สดุดี 46:1",
+                verse: `"พระเจ้าทรงเป็นที่ลี้ภัยและเป็นกำลังของข้าพระองค์ทั้งหลาย เป็นความช่วยเหลือที่พร้อมเสมอในยามยากลำบาก"`,
+                subtext: "ในยามที่เผชิญมรสุมชีวิต ให้พระองค์ทรงเป็นกำลังและที่พักพิงอันมั่นคงของคุณ 🛡️❤️",
+                hashtags: "#ที่ลี้ภัยและกำลัง #สดุดี46 #พระเจ้าทรงช่วย #ความสงบใจ #ข้อคิดคริสเตียน"
+            },
+            {
+                ref: "มัทธิว 5:14-16",
+                verse: `"ท่านทั้งหลายเป็นความสว่างของโลก เมืองซึ่งอยู่บนภูเขาจะซ่อนไว้ไม่ได้ เมื่อจุดตะเกียงแล้วไม่มีผู้ใดเอาถังครอบไว้ มีแต่จะตั้งไว้บนเชิงตะเกียง"`,
+                subtext: "ก้าวออกไปเป็นแสงสว่างอุ่นๆ ที่มอบความรักและความหวังให้แก่ผู้คนรอบข้าง 💡✨",
+                hashtags: "#ความสว่างของโลก #มัทธิว5 #ทำความดี #ส่องสว่าง #พลังบวกรายวัน"
+            },
+            {
+                ref: "สดุดี 23:1-3",
+                verse: `"พระยาห์เวห์ทรงเป็นผู้เลี้ยงดูข้าพเจ้า ข้าพเจ้าจะไม่ขัดสน พระองค์ทรงทำให้ข้าพเจ้านอนลงในทุ่งหญ้าเขียวสด พระองค์ทรงนำข้าพเจ้าไปริมน้ำสงบ"`,
+                subtext: "รับความสงบสุขและการพักผ่อนใจในพระหัตถ์อันอบอุ่นของพระผู้เลี้ยง 🌿💧",
+                hashtags: "#พระเจ้าทรงดูแล #สดุดี23 #ความสงบใจ #ข้อคิดคริสเตียน #การทรงนำ"
+            },
+            {
+                ref: "อิสยาห์ 40:31",
+                verse: `"แต่คนเหล่านั้นที่หวังในพระยาห์เวห์จะได้รับกำลังใหม่ เขาจะบินขึ้นด้วยปีกเหมือนนกอินทรี เขาจะวิ่งและไม่เหน็ดเหนื่อย"`,
+                subtext: "ไม่ว่าวันนี้จะเหนื่อยเพียงใด พระเจ้าทรงเป็นพลังและกำลังใหม่ให้คุณเสมอ 🦅✨",
+                hashtags: "#กำลังใหม่ #หวังในพระเจ้า #ความหวัง #ข้อพระคัมภีร์ #มีพลังใจ"
+            },
+            {
+                ref: "โยชูวา 1:9",
+                verse: `"จงเข้มแข็งและกล้าหาญเถิด อย่าครั่นคร้ามหรือท้อถอยเลย เพราะว่าพระยาห์เวห์พระเจ้าของท่านทรงอยู่กับท่านทุกแห่งหน"`,
+                subtext: "ก้าวออกไปด้วยความมั่นใจ เพราะพระเจ้าทรงสถิตและเคียงข้างคุณในทุกเส้นทาง 🛡️🙏",
+                hashtags: "#จงเข้มแข็งและกล้าหาญ #พระเจ้าสถิตอยู่ด้วย #กำลังใจรายวัน #สู้ต่อไป"
+            },
+            {
+                ref: "ฟีลิปปี 4:13",
+                verse: `"ข้าพเจ้าผจญทุกสิ่งได้ โดยพระองค์ผู้ทรงเสริมกำลังข้าพเจ้า"`,
+                subtext: "ผ่านพ้นทุกอุปสรรคและความท้าทายในวันนี้ได้ด้วยกำลังที่มาจากพระองค์ 💪❤️",
+                hashtags: "#พระองค์ทรงเสริมกำลัง #ความเชื่อ #คริสเตียน #ชนะทุกสิ่ง #ก้าวข้าม"
+            },
+            {
+                ref: "เยเรมีย์ 29:11",
+                verse: `"เพราะเรารู้แผนงานที่เรามีไว้สำหรับพวกเจ้า เป็นแผนงานเพื่อสวัสดิภาพ ไม่ใช่เพื่อทำร้ายพวกเจ้า เพื่อจะให้ความหวังและอนาคตแก่พวกเจ้า"`,
+                subtext: "วางใจในแผนการอันดีเลิศของพระเจ้าสำหรับอนาคตและชีวิตของคุณ 🌈🌱",
+                hashtags: "#อนาคตสดใส #แผนการพระเจ้า #อนาคตและความหวัง #วางใจ #สวัสดิภาพ"
+            },
+            {
+                ref: "สุภาษิต 3:5-6",
+                verse: `"จงวางใจในพระยาห์เวห์ด้วยสุดใจของเจ้า และอย่าพึ่งพาลความเข้าใจของตนเอง จงยอมรับรู้พระองค์ในทุกทางของเจ้า และพระองค์จะทรงทำให้วิถีของเจ้าตรง"`,
+                subtext: "มอบทุกทางให้พระเจ้าทรงนำ และทรงเบิกทางให้แก่คุณในเช้าวันนี้ ☀️🗺️",
+                hashtags: "#วางใจในพระเจ้า #พระองค์ทรงนำทาง #ข้อคิดชีวิต #คำสอนพระคัมภีร์"
+            },
+            {
+                ref: "ยอห์น 3:16",
+                verse: `"เพราะว่าพระเจ้าทรงรักโลกจนได้ประทานพระบุตรองค์เดียวของพระองค์ เพื่อทุกคนที่วางใจในพระบุตรนั้นจะไม่พินาศ แต่มีชีวิตนิรันดร์"`,
+                subtext: "ความรักอันอัศจรรย์และยิ่งใหญ่ของพระเจ้ามีพร้อมให้สำหรับคุณเสมอ ❤️✝️",
+                hashtags: "#ความรักของพระเจ้า #พระเยซู #ชีวิตนิรันดร์ #ข่าวดี #รักไร้เงื่อนไข"
+            },
+            {
+                ref: "สดุดี 121:1-2",
+                verse: `"ข้าพเจ้าเงยหน้าดูภูเขา ความช่วยเหลือของข้าพเจ้ามาจากไหน? ความช่วยเหลือของข้าพเจ้ามาจากพระยาห์เวห์ ผู้ทรงสร้างสวรรค์และแผ่นดินโลก"`,
+                subtext: "ขอให้รู้ว่ายามที่คุณต้องการความช่วยเหลือ พระเจ้าผู้ทรงสร้างจักรวาลทรงพร้อมช่วยคุณ 🏔️✨",
+                hashtags: "#ความช่วยเหลือมาจากพระเจ้า #สดุดี121 #ความเชื่อ #มองดูพระองค์"
+            },
+            {
+                ref: "โรม 8:28",
+                verse: `"เรารู้ว่า 하나님ทรงช่วยคนที่รักพระองค์ให้เกิดผลดีในทุกสิ่ง คือคนทั้งหลายที่ได้รับการทรงเรียกตามพระประสงค์ของพระองค์"`,
+                subtext: "ทุกเหตุการณ์ที่เกิดขึ้นในชีวิต พระเจ้าทรงร่วมมือเพื่อนำผลดีมาสู่คุณเสมอ 🌟🙏",
+                hashtags: "#เกิดผลดีในทุกสิ่ง #โรม8 #รักพระเจ้า #ความวางใจ #พระพร"
+            },
+            {
+                ref: "มัทธิว 11:28",
+                verse: `"บรรดาผู้เหน็ดเหนื่อยและแบกภาระหนัก จงมาหาเรา และเราจะให้ท่านทั้งหลายหายเหนื่อยและมีพัก"`,
+                subtext: "มาพักสงบและฝากภาระหนักในใจไว้กับพระเยซูคริสต์ในเช้านี้ 🕊️🌿",
+                hashtags: "#หายเหนื่อยและมีพัก #ภาระหนัก #พักสงบในพระเจ้า #ความสบายใจ"
+            },
+            {
+                ref: "ฟีลิปปี 4:6-7",
+                verse: `"อย่าร้อนใจในสิ่งใดๆ เลย แต่จงทูลพระเจ้าให้ทรงทราบทุกสิ่งที่พวกท่านจำต้องขอ... แล้วสันติสุขของพระเจ้าจะคุ้มครองจิตใจและความคิดของท่าน"`,
+                subtext: "เปลี่ยนความวิตกกังวลให้เป็นการอธิษฐาน แล้วรับสันติสุขอันเกินความเข้าใจ 🕊️❤️",
+                hashtags: "#อย่าร้อนใจ #สันติสุขของพระเจ้า #การอธิษฐาน #วางใจในพระองค์"
+            },
+            {
+                ref: "สดุดี 119:105",
+                verse: `"พระวจนะของพระองค์เป็นตะเกียงแก่เท้าของข้าพระองค์ และเป็นความสว่างแก่ทางของข้าพระองค์"`,
+                subtext: "ให้พระวจนะของพระเจ้าเป็นเข็มทิศนำทางชีวิตของคุณในทุกก้าวเดิน 📖🕯️",
+                hashtags: "#พระวจนะนำทาง #ความสว่างแก่ทาง #ตะเกียงแก่เท้า #นำชีวิต"
+            }
+        ];
+
+        // Background Images & Gradients List
+        const bgList = [
+            { type: 'image', url: 'https://images.unsplash.com/photo-1470240731273-7821a6eeb6bd?auto=format&fit=crop&w=1000&q=80', name: 'แสงอรุณยามเช้า' },
+            { type: 'image', url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80', name: 'ทะเลสงบ' },
+            { type: 'image', url: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80', name: 'เทือกเขาตระหง่าน' },
+            { type: 'image', url: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80', name: 'ป่าไม้อบอุ่น' },
+            { type: 'image', url: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1000&q=80', name: 'แสงทองขอบฟ้า' },
+            { type: 'image', url: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1000&q=80', name: 'ผิวน้ำประกาย' },
+            { type: 'gradient', css: 'linear-gradient(135deg, #0f2027, #203a43, #2c5364)', name: 'เข้มสงบ' },
+            { type: 'gradient', css: 'linear-gradient(135deg, #130cb7, #52e5e7)', name: 'ฟ้าสดใส' },
+            { type: 'gradient', css: 'linear-gradient(135deg, #cc2b5e, #753a88)', name: 'ม่วงอบอุ่น' },
+            { type: 'gradient', css: 'linear-gradient(135deg, #f857a6, #ff5858)', name: 'ส้มอรุณ' }
+        ];
+
+        let selectedBgIndex = 0;
+        let currentHashtags = "";
+        let currentAlign = 'text-center';
+        let currentPresetIndex = 0;
+
+        // Initialize App with Automatic Daily Verse Selection
+        window.onload = function() {
+            populatePresetDropdown();
+            renderBgOptions();
+            loadTodayVerse();
+        };
+
+        // Automatic Calculation for Verse of the Day
+        function getDailyVerseIndex() {
+            const now = new Date();
+            const start = new Date(now.getFullYear(), 0, 0);
+            const diff = now - start;
+            const oneDay = 1000 * 60 * 60 * 24;
+            const dayOfYear = Math.floor(diff / oneDay);
+            return dayOfYear % presets.length;
+        }
+
+        function populatePresetDropdown() {
+            const select = document.getElementById('verse-preset');
+            select.innerHTML = presets.map((p, idx) => 
+                `<option value="${idx}">${idx + 1}. ${p.ref} - ${p.subtext.substring(0, 30)}...</option>`
+            ).join('');
+        }
+
+        function loadTodayVerse() {
+            const index = getDailyVerseIndex();
+            document.getElementById('verse-preset').value = index;
+            loadPresetVerse(index);
+
+            // Set Date Display Text
+            const now = new Date();
+            const thaiDate = now.toLocaleDateString('th-TH', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                weekday: 'long'
+            });
+            document.getElementById('today-date-text').innerText = `ข้อประจำวัน: ${thaiDate}`;
+            document.getElementById('card-date-stamp').innerText = now.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' });
+            
+            // Auto Select Matching Background
+            selectBg(index % bgList.length);
+            showToast('ดึงข้อพระคัมภีร์และแบ็คกราวด์ประจำวันนี้เรียบร้อยแล้ว');
+        }
+
+        function renderBgOptions() {
+            const container = document.getElementById('bg-options');
+            container.innerHTML = bgList.map((bg, idx) => `
+                <div onclick="selectBg(${idx})" class="h-14 rounded-xl cursor-pointer overflow-hidden border-2 ${selectedBgIndex === idx ? 'border-amber-400 scale-105 shadow-md shadow-amber-500/20' : 'border-slate-800 opacity-70 hover:opacity-100'} transition relative bg-cover bg-center" style="${bg.type === 'image' ? `background-image: url('${bg.url}')` : `background: ${bg.css}`}">
+                    <span class="absolute bottom-0 inset-x-0 bg-black/70 text-[10px] text-center text-slate-200 py-0.5 truncate px-1">${bg.name}</span>
+                </div>
+            `).join('');
+        }
+
+        function selectBg(index) {
+            selectedBgIndex = index;
+            renderBgOptions();
+            const card = document.getElementById('post-card');
+            const bg = bgList[index];
+            if (bg.type === 'image') {
+                card.style.backgroundImage = `url('${bg.url}')`;
+            } else {
+                card.style.backgroundImage = 'none';
+                card.style.background = bg.css;
+            }
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const card = document.getElementById('post-card');
+                    card.style.backgroundImage = `url('${e.target.result}')`;
+                    showToast('อัปโหลดภาพแบ็คกราวด์เรียบร้อยแล้ว!');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function loadPresetVerse(index) {
+            currentPresetIndex = parseInt(index);
+            const preset = presets[currentPresetIndex];
+            document.getElementById('input-ref').value = preset.ref;
+            document.getElementById('input-verse').value = preset.verse;
+            document.getElementById('input-subtext').value = preset.subtext;
+            currentHashtags = preset.hashtags;
+            updateCard();
+        }
+
+        function randomizeVerse() {
+            const randomIndex = Math.floor(Math.random() * presets.length);
+            document.getElementById('verse-preset').value = randomIndex;
+            loadPresetVerse(randomIndex);
+            selectBg(randomIndex % bgList.length);
+            showToast('สุ่มข้อพระคัมภีร์และแบ็คกราวด์ชุดใหม่!');
+        }
+
+        function updateCard() {
+            const ref = document.getElementById('input-ref').value;
+            const verse = document.getElementById('input-verse').value;
+            const subtext = document.getElementById('input-subtext').value;
+            const opacity = document.getElementById('overlay-opacity').value;
+            const fontStyle = document.getElementById('font-style').value;
+            const fontSize = document.getElementById('font-size').value;
+
+            document.getElementById('overlay-value').innerText = opacity + '%';
+            document.getElementById('card-overlay').style.backgroundColor = `rgba(0, 0, 0, ${opacity / 100})`;
+
+            const verseElem = document.getElementById('card-verse-text');
+            verseElem.innerText = verse;
+            verseElem.className = `${fontStyle} ${fontSize} font-medium leading-relaxed drop-shadow-md text-slate-100 ${currentAlign}`;
+
+            document.getElementById('card-ref-text').innerText = `— ${ref}`;
+            document.getElementById('card-subtext').innerText = subtext;
+
+            const captionPreview = document.getElementById('caption-preview-text');
+            captionPreview.innerText = 
+`✨ ${subtext} 🙏
+
+${verse}
+— ${ref}
+
+ขอพระเจ้าอวยพรและทรงนำทุกท่านในเช้าวันนี้นะครับ ❤️
+
+${currentHashtags}`;
+        }
+
+        function setTextAlign(alignClass) {
+            currentAlign = alignClass;
+            ['left', 'center', 'right'].forEach(a => {
+                const btn = document.getElementById(`align-${a}`);
+                if (`text-${a}` === alignClass) {
+                    btn.className = 'py-1.5 bg-amber-500/20 border border-amber-500/50 text-amber-300 rounded text-xs font-medium';
+                } else {
+                    btn.className = 'py-1.5 bg-slate-900 border border-slate-700 text-slate-400 rounded text-xs';
+                }
+            });
+            updateCard();
+        }
+
+        function setAspectRatio(ratioClass) {
+            const card = document.getElementById('post-card');
+            card.classList.remove('aspect-square', 'aspect-video', 'aspect-[9/16]');
+
+            const btnSquare = document.getElementById('ratio-square');
+            const btnVideo = document.getElementById('ratio-video');
+            const btnStory = document.getElementById('ratio-story');
+
+            [btnSquare, btnVideo, btnStory].forEach(btn => {
+                btn.className = 'py-2 bg-slate-900 text-slate-400 border border-slate-700 rounded-lg text-xs font-medium flex items-center justify-center gap-1';
+            });
+
+            if (ratioClass === 'aspect-square') {
+                card.classList.add('aspect-square');
+                btnSquare.className = 'py-2 bg-amber-500/20 text-amber-300 border border-amber-500/50 rounded-lg text-xs font-medium flex items-center justify-center gap-1';
+            } else if (ratioClass === 'aspect-video') {
+                card.classList.add('aspect-video');
+                btnVideo.className = 'py-2 bg-amber-500/20 text-amber-300 border border-amber-500/50 rounded-lg text-xs font-medium flex items-center justify-center gap-1';
+            } else if (ratioClass === 'aspect-story') {
+                card.classList.add('aspect-[9/16]');
+                btnStory.className = 'py-2 bg-amber-500/20 text-amber-300 border border-amber-500/50 rounded-lg text-xs font-medium flex items-center justify-center gap-1';
+            }
+        }
+
+        function resetToDefault() {
+            loadTodayVerse();
+            document.getElementById('overlay-opacity').value = 50;
+            document.getElementById('font-style').value = 'font-prompt';
+            document.getElementById('font-size').value = 'text-lg sm:text-xl';
+            setTextAlign('text-center');
+            setAspectRatio('aspect-square');
+            showToast('รีเซ็ตเป็นค่าเริ่มต้นประจำวันเรียบร้อยแล้ว');
+        }
+
+        function copyCaption() {
+            const textToCopy = document.getElementById('caption-preview-text').innerText;
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = textToCopy;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('คัดลอกแคปชันลง Clipboard เรียบร้อยแล้ว!');
+            } catch (err) {
+                showToast('ไม่สามารถคัดลอกได้ กรุณาลองคัดลอกด้วยตนเอง');
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        function downloadGraphic() {
+            const card = document.getElementById('post-card');
+            const btn = document.getElementById('btn-download');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังสร้างรูป...';
+            btn.disabled = true;
+
+            html2canvas(card, {
+                useCORS: true,
+                scale: 2,
+                allowTaint: true,
+                backgroundColor: null
+            }).then(canvas => {
+                const link = document.createElement('a');
+                const ref = document.getElementById('input-ref').value || 'bible-verse';
+                const cleanRef = ref.replace(/[^a-zA-Z0-9ก-๙]/g, '_');
+                link.download = `Bible_Post_${cleanRef}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                showToast('ดาวน์โหลดรูปภาพสำเร็จ!');
+            }).catch(err => {
+                console.error(err);
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                showToast('เกิดข้อผิดพลาดในการสร้างรูป กรุณาลองอีกครั้ง');
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgSpan = document.getElementById('toast-message');
+            msgSpan.innerText = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
