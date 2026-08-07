@@ -135,10 +135,10 @@
 
           <!-- Custom Text / Edit Selected Verse -->
           <div class="space-y-2 pt-2 border-t">
-            <label class="block text-xs font-semibold text-slate-700">เนื้อหาข้อพระคัมภีร์ THSV11 (แก้ไขได้)</label>
+            <label class="block text-xs font-semibold text-slate-700">เนื้อหาข้อพระคัมภีร์ THSV11 (แก้ไขจัดบรรทัดได้)</label>
             <textarea id="inputVerseText" rows="3" oninput="updateCanvas()"
                       class="w-full text-xs p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
-                      placeholder="พิมพ์หรือแก้ไขข้อพระคัมภีร์ที่นี่..."></textarea>
+                      placeholder="พิมพ์หรือแก้ไขข้อพระคัมภีร์ที่นี่... (กด Enter เพื่อขึ้นบรรทัดใหม่ได้)"></textarea>
             
             <div class="grid grid-cols-2 gap-2">
               <div>
@@ -220,8 +220,8 @@
             </div>
           </div>
 
-          <!-- Adjustments (Dark Overlay & Blur) -->
-          <div class="grid grid-cols-2 gap-3">
+          <!-- Adjustments (Overlay & Font Size) -->
+          <div class="grid grid-cols-2 gap-3 mb-2">
             <div>
               <div class="flex justify-between text-xs text-slate-600 mb-1">
                 <span>ความมืดภาพ (Overlay)</span>
@@ -238,7 +238,29 @@
             </div>
           </div>
 
-          <!-- Font Family & Alignment -->
+          <!-- Adjustments (Position & Alignment) -->
+          <div class="grid grid-cols-2 gap-3 mb-2">
+            <div>
+              <div class="flex justify-between text-xs text-slate-600 mb-1">
+                <span>เลื่อนตำแหน่ง (ขึ้น-ลง)</span>
+                <span id="valPos">กลาง</span>
+              </div>
+              <input type="range" id="sliderPos" min="-100" max="100" value="0" oninput="updateCanvas()" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-slate-600 mb-1">
+                <span>การจัดวางอักษร (ซ้าย/กลาง/ขวา)</span>
+                <span></span>
+              </div>
+              <div class="flex border border-slate-300 rounded-lg overflow-hidden bg-slate-50">
+                <button onclick="setTextAlign('left')" id="btnAlignLeft" class="flex-1 py-1 text-center text-slate-600 hover:bg-slate-200 border-r border-slate-300"><i data-lucide="align-left" class="w-4 h-4 mx-auto"></i></button>
+                <button onclick="setTextAlign('center')" id="btnAlignCenter" class="flex-1 py-1 text-center bg-indigo-100 text-indigo-700 font-bold border-r border-slate-300"><i data-lucide="align-center" class="w-4 h-4 mx-auto"></i></button>
+                <button onclick="setTextAlign('right')" id="btnAlignRight" class="flex-1 py-1 text-center text-slate-600 hover:bg-slate-200"><i data-lucide="align-right" class="w-4 h-4 mx-auto"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Font Family & Church Watermark Setting -->
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-medium text-slate-600 mb-1">รูปแบบฟอนต์ (Font)</label>
@@ -251,21 +273,11 @@
               </select>
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">การจัดวางตัวอักษร</label>
-              <div class="flex border border-slate-300 rounded-lg overflow-hidden bg-slate-50">
-                <button onclick="setTextAlign('left')" id="btnAlignLeft" class="flex-1 py-1.5 text-center text-slate-600 hover:bg-slate-200 border-r border-slate-300"><i data-lucide="align-left" class="w-4 h-4 mx-auto"></i></button>
-                <button onclick="setTextAlign('center')" id="btnAlignCenter" class="flex-1 py-1.5 text-center bg-indigo-100 text-indigo-700 font-bold border-r border-slate-300"><i data-lucide="align-center" class="w-4 h-4 mx-auto"></i></button>
-                <button onclick="setTextAlign('right')" id="btnAlignRight" class="flex-1 py-1.5 text-center text-slate-600 hover:bg-slate-200"><i data-lucide="align-right" class="w-4 h-4 mx-auto"></i></button>
-              </div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">ข้อความลายน้ำ (ด้านบนตรงกลาง)</label>
+              <input type="text" id="inputWatermark" oninput="updateCanvas()" value="คริสตจักรปีติยินดีบำเหน็จณรงค์"
+                     class="w-full text-xs p-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                     placeholder="พิมพ์ลายน้ำที่นี่...">
             </div>
-          </div>
-
-          <!-- Church Watermark Setting -->
-          <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">ข้อความลายน้ำ (มุมซ้ายบน)</label>
-            <input type="text" id="inputWatermark" oninput="updateCanvas()" value="คริสตจักรปีติยินดีบำเหน็จณรงค์"
-                   class="w-full text-xs p-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
-                   placeholder="เช่น คริสตจักรปีติยินดีบำเหน็จณรงค์">
           </div>
 
         </div>
@@ -280,7 +292,7 @@
           <div class="flex items-center justify-between border-b pb-3">
             <h2 class="font-bold text-slate-800 text-base flex items-center gap-2">
               <i data-lucide="image" class="w-5 h-5 text-indigo-600"></i>
-              ตัวอย่างรูปภาพที่จะนำไปโพสต์ (Live Preview - THSV11)
+              ตัวอย่างรูปภาพที่จะนำไปโพสต์ (Live Preview)
             </h2>
             <span id="ratioBadge" class="text-xs bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-md font-mono">1080 x 1080 px</span>
           </div>
@@ -640,15 +652,15 @@
       ['Left', 'Center', 'Right'].forEach(a => {
         const btn = document.getElementById(`btnAlign${a}`);
         if (a.toLowerCase() === align) {
-          btn.className = "flex-1 py-1.5 text-center bg-indigo-100 text-indigo-700 font-bold border-r border-slate-300";
+          btn.className = "flex-1 py-1 text-center bg-indigo-100 text-indigo-700 font-bold border-r border-slate-300";
         } else {
-          btn.className = "flex-1 py-1.5 text-center text-slate-600 hover:bg-slate-200 border-r border-slate-300";
+          btn.className = "flex-1 py-1 text-center text-slate-600 hover:bg-slate-200 border-r border-slate-300";
         }
       });
       updateCanvas();
     }
 
-    // Main Canvas Render Engine
+    // Main Canvas Render Engine (Absolute Alignment Fix)
     function updateCanvas() {
       const w = canvas.width;
       const h = canvas.height;
@@ -698,7 +710,7 @@
       ctx.fillStyle = `rgba(0, 0, 0, ${overlayVal / 100})`;
       ctx.fillRect(0, 0, w, h);
 
-      // Decorative Cross Accent
+      // Decorative Cross Accent (Background subtle line)
       ctx.save();
       ctx.strokeStyle = "rgba(255, 255, 255, 0.15)";
       ctx.lineWidth = 2;
@@ -715,6 +727,11 @@
       const fontSizePx = parseInt(document.getElementById('sliderFontSize').value);
       document.getElementById('valFontSize').textContent = `${fontSizePx}px`;
 
+      // Position Slider Settings
+      const posOffsetPercent = parseInt(document.getElementById('sliderPos').value);
+      const posText = posOffsetPercent > 0 ? `ลง ${posOffsetPercent}` : (posOffsetPercent < 0 ? `ขึ้น ${Math.abs(posOffsetPercent)}` : 'กลาง');
+      document.getElementById('valPos').textContent = posText;
+
       const verseText = document.getElementById('inputVerseText').value || "";
       const verseRef = document.getElementById('inputVerseRef').value || "";
 
@@ -723,17 +740,30 @@
       const actualFontSize = Math.round(fontSizePx * fontScale);
       const lineHeight = actualFontSize * 1.5;
 
-      // ---- Draw Church Watermark (Top Left) ----
+      // จัดขอบซ้าย-ขวา ให้สมดุลเสมอ (Padding 10% ของแต่ละฝั่ง)
+      const paddingX = w * 0.1;
+      const maxTextWidth = w - (paddingX * 2);
+
+      // -------------------------------------------------------------
+      // 🛠️ ABSOLUTE ALIGNMENT FIX: 
+      // บังคับเคลียร์ค่าการจัดวางของ Canvas ให้เป็น 'left' เสมอ 
+      // แล้วเราจะคำนวณแกน X ด้วยสมการคณิตศาสตร์เอง เพื่อแก้ปัญหา Canvas บัค
+      // -------------------------------------------------------------
+      ctx.textAlign = 'left'; 
+
+      // ---- 4. Draw Church Watermark (Top Center) ----
       const watermarkText = document.getElementById('inputWatermark') ? document.getElementById('inputWatermark').value : 'คริสตจักรปีติยินดีบำเหน็จณรงค์';
       if (watermarkText.trim() !== "") {
         ctx.fillStyle = 'rgba(255, 255, 255, 0.85)'; // Semi-transparent white
         ctx.font = `500 ${Math.round(24 * fontScale)}px '${fontFamily}', sans-serif`;
-        ctx.textAlign = 'left';
         ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
         ctx.shadowBlur = 8 * fontScale;
         ctx.shadowOffsetX = 1 * fontScale;
         ctx.shadowOffsetY = 1 * fontScale;
-        ctx.fillText(watermarkText, 45 * fontScale, 65 * fontScale);
+        
+        // คำนวณแกน X ให้ตรงกลางพอดีเป๊ะ
+        const wmWidth = ctx.measureText(watermarkText).width;
+        ctx.fillText(watermarkText, (w / 2) - (wmWidth / 2), 65 * fontScale);
       }
 
       ctx.fillStyle = '#FFFFFF';
@@ -742,58 +772,83 @@
       ctx.shadowOffsetX = 2 * fontScale;
       ctx.shadowOffsetY = 2 * fontScale;
 
-      // Word & Character Wrap Text Logic (Guarantees no overflow)
+      // คำนวณการแบ่งบรรทัด (รองรับการเคาะ Enter \n และตัดช่องว่างซ่อนเร้นทิ้ง)
       ctx.font = `500 ${actualFontSize}px '${fontFamily}', sans-serif`;
-      const maxTextWidth = w * 0.82;
       const lines = getWrappedLines(ctx, verseText, maxTextWidth);
 
-      // Vertical Center Alignment with Safe Top Boundary
-      const totalTextHeight = lines.length * lineHeight + (70 * fontScale);
-      const minStartY = 140 * fontScale; // Increased slightly to avoid top watermark
-      let startY = Math.max(minStartY, (h - totalTextHeight) / 2 + (actualFontSize / 2));
+      // --- ระบบคำนวณกึ่งกลางแนวตั้ง (เน้นเฉพาะข้อพระคัมภีร์ ไม่นำลายน้ำมาคำนวณ) ---
+      const topReserve = (watermarkText.trim() !== "") ? (110 * fontScale) : (60 * fontScale);
+      const bottomReserve = 80 * fontScale; 
+      
+      // หาจุดศูนย์กลางของพื้นที่ "ที่ว่างจริงๆ" (ระหว่างลายน้ำจนถึงเครดิตด้านล่าง)
+      const centerOfAvailableSpace = topReserve + ((h - topReserve - bottomReserve) / 2);
+      const textBlockHeight = (lines.length * lineHeight) + (30 * fontScale);
 
-      // Text Alignment X
-      let startX = w / 2;
-      if (textAlign === 'left') {
-        startX = w * 0.09;
-        ctx.textAlign = 'left';
-      } else if (textAlign === 'right') {
-        startX = w * 0.91;
-        ctx.textAlign = 'right';
-      } else {
-        ctx.textAlign = 'center';
-      }
+      // จุดเริ่มต้นวาด (Y) เพื่อให้บล็อกข้อความทั้งหมดวางอยู่ตรงกลาง "พื้นที่ว่าง"
+      let baseCenterY = centerOfAvailableSpace - (textBlockHeight / 2) + (lineHeight * 0.8);
+      let customOffsetY = (posOffsetPercent / 100) * ((h - topReserve - bottomReserve) / 2.5);
+      let startY = Math.max(topReserve + (lineHeight * 0.6), baseCenterY + customOffsetY);
 
-      // Draw Main Verse Quotation Marks Accent
-      ctx.fillStyle = 'rgba(251, 191, 36, 0.9)'; // Amber gold color
+
+      // --- วาดเครื่องหมายคำพูด (Quotation Mark) บังคับกึ่งกลางเสมอ ---
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.9)'; // สีทอง Amber
       ctx.font = `bold ${actualFontSize * 1.2}px serif`;
-      ctx.fillText('“', startX, startY - (lineHeight * 0.4));
+      const quoteWidth = ctx.measureText('“').width;
+      ctx.fillText('“', (w / 2) - (quoteWidth / 2), startY - (lineHeight * 0.6));
 
-      // Draw Verse Body Lines
+
+      // --- วาดข้อความพระคัมภีร์หลักทีละบรรทัด (บังคับ X แมนนวล) ---
       ctx.fillStyle = '#FFFFFF';
       ctx.font = `500 ${actualFontSize}px '${fontFamily}', sans-serif`;
+      
       lines.forEach((line, index) => {
-        ctx.fillText(line, startX, startY + (index * lineHeight));
+        if (line.trim() !== "") {
+          const lineWidth = ctx.measureText(line).width;
+          let lineX = paddingX; // ค่าเริ่มต้น ชิดซ้าย
+          
+          if (textAlign === 'center') {
+            lineX = (w / 2) - (lineWidth / 2); // คำนวณให้อยู่กึ่งกลางเป๊ะ
+          } else if (textAlign === 'right') {
+            lineX = w - paddingX - lineWidth; // คำนวณให้อยู่ชิดขวาเป๊ะ
+          }
+          
+          ctx.fillText(line, lineX, startY + (index * lineHeight));
+        }
       });
 
-      // Draw Verse Reference (Golden Subtitle with THSV11)
-      const refY = startY + (lines.length * lineHeight) + (20 * fontScale);
-      const displayRef = verseRef.includes('THSV11') ? verseRef : `${verseRef} (THSV11)`;
-      ctx.fillStyle = '#FBBF24'; // Gold Accent
-      ctx.font = `600 ${Math.round(actualFontSize * 0.75)}px '${fontFamily}', sans-serif`;
-      ctx.fillText(`— ${displayRef}`, startX, refY);
 
-      // Draw Watermark / Branding Footer
+      // --- วาดบรรทัดอ้างอิงพระคัมภีร์ สีทอง (บังคับ X แมนนวล) ---
+      const refY = startY + (lines.length * lineHeight) + (10 * fontScale);
+      const displayRef = verseRef.includes('THSV11') ? verseRef : `${verseRef} (THSV11)`;
+      
+      ctx.fillStyle = '#FBBF24'; 
+      ctx.font = `600 ${Math.round(actualFontSize * 0.75)}px '${fontFamily}', sans-serif`;
+      
+      const refWidth = ctx.measureText(`— ${displayRef}`).width;
+      let refX = paddingX; // ค่าเริ่มต้น ชิดซ้าย
+      
+      if (textAlign === 'center') {
+        refX = (w / 2) - (refWidth / 2);
+      } else if (textAlign === 'right') {
+        refX = w - paddingX - refWidth;
+      }
+      
+      ctx.fillText(`— ${displayRef}`, refX, refY);
+
+
+      // --- วาดเครดิต Footer (Bible.com) กึ่งกลางด้านล่างสุด ---
       ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
       ctx.font = `400 ${Math.round(16 * fontScale)}px 'Prompt', sans-serif`;
-      ctx.textAlign = 'center';
       ctx.shadowBlur = 0;
-      ctx.fillText('Bible.com / YouVersion (THSV11)', w / 2, h - (35 * fontScale));
+      
+      const footerText = 'Bible.com / YouVersion (THSV11)';
+      const footerWidth = ctx.measureText(footerText).width;
+      ctx.fillText(footerText, (w / 2) - (footerWidth / 2), h - (35 * fontScale));
 
       updateCaptionPreview();
     }
 
-    // Canvas Helper: Split Thai Text into Grapheme Clusters (Preserving Base + Vowel/Tone Marks)
+    // ฟังก์ชันย่อย: แยกตัวอักษรภาษาไทยพร้อมสระ/วรรณยุกต์ ไม่ให้ขาดออกจากกัน
     function getGraphemes(str) {
       if (typeof Intl !== 'undefined' && Intl.Segmenter) {
         const segmenter = new Intl.Segmenter('th', { granularity: 'grapheme' });
@@ -802,48 +857,56 @@
       return str.match(/[\u0E00-\u0E7F][\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]*|[^\u0E00-\u0E7F]/g) || Array.from(str);
     }
 
-    // Canvas Helper: Word & Character Wrapping (Guarantees Text Fits Image Boundaries)
+    // ฟังก์ชันย่อย: ตัดคำขึ้นบรรทัดใหม่ (รองรับการกด Enter \n ด้วยตนเอง และตัดช่องว่างซ่อนเร้น)
     function getWrappedLines(context, text, maxWidth) {
       if (!text) return [];
-      const words = text.split(' ');
+      
       const lines = [];
-      let currentLine = "";
+      const paragraphs = text.split('\n'); // แบ่งพารากราฟตามที่ผู้ใช้เคาะ Enter
 
-      for (let i = 0; i < words.length; i++) {
-        const word = words[i];
-        if (!word) continue;
-
-        const wordWidth = context.measureText(word).width;
-
-        if (wordWidth > maxWidth) {
-          // If a word or single chunk exceeds maxWidth, break character by character
-          if (currentLine) {
-            lines.push(currentLine);
-            currentLine = "";
+      for (const paragraph of paragraphs) {
+          if (paragraph.trim() === "") {
+             lines.push(""); // เก็บค่าบรรทัดว่างไว้หากผู้ใช้เคาะเว้นระยะ
+             continue;
           }
-          const chars = getGraphemes(word);
-          for (let char of chars) {
-            const testLine = currentLine + char;
-            if (context.measureText(testLine).width <= maxWidth) {
-              currentLine = testLine;
+          
+          const words = paragraph.split(' ');
+          let currentLine = "";
+
+          for (let i = 0; i < words.length; i++) {
+            const word = words[i];
+            if (word === "") continue; 
+
+            const wordWidth = context.measureText(word).width;
+
+            if (wordWidth > maxWidth) {
+              if (currentLine.trim()) {
+                lines.push(currentLine.trim());
+                currentLine = "";
+              }
+              const chars = getGraphemes(word);
+              for (let char of chars) {
+                const testLine = currentLine + char;
+                if (context.measureText(testLine).width <= maxWidth) {
+                  currentLine = testLine;
+                } else {
+                  if (currentLine.trim()) lines.push(currentLine.trim());
+                  currentLine = char;
+                }
+              }
             } else {
-              if (currentLine) lines.push(currentLine);
-              currentLine = char;
+              const testLine = currentLine ? (currentLine + " " + word) : word;
+              if (context.measureText(testLine).width <= maxWidth) {
+                currentLine = testLine;
+              } else {
+                if (currentLine.trim()) lines.push(currentLine.trim());
+                currentLine = word;
+              }
             }
           }
-        } else {
-          // Normal word fitting
-          const testLine = currentLine ? (currentLine + " " + word) : word;
-          if (context.measureText(testLine).width <= maxWidth) {
-            currentLine = testLine;
-          } else {
-            if (currentLine) lines.push(currentLine);
-            currentLine = word;
+          if (currentLine.trim()) {
+            lines.push(currentLine.trim());
           }
-        }
-      }
-      if (currentLine) {
-        lines.push(currentLine);
       }
       return lines;
     }
