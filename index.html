@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bible Post Generator - สุ่มข้อพระคัมภีร์สร้างโพสต์ Facebook</title>
+  <title>Bible Post Generator - สุ่มข้อพระคัมภีร์ THSV11 สร้างโพสต์ Facebook</title>
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -55,9 +55,9 @@
         <div>
           <h1 class="text-xl font-bold tracking-tight flex items-center gap-2">
             Bible Post Generator
-            <span class="bg-amber-400 text-slate-900 text-xs px-2 py-0.5 rounded-full font-semibold">2026 Edition</span>
+            <span class="bg-amber-400 text-slate-900 text-xs px-2 py-0.5 rounded-full font-semibold">THSV11 Edition</span>
           </h1>
-          <p class="text-xs text-blue-200">สุ่มข้อพระคัมภีร์ทั้ง 66 เล่ม + สร้างรูปโพสต์ Facebook & Bible.com Link</p>
+          <p class="text-xs text-blue-200">สุ่มข้อพระคัมภีร์ฉบับมาตรฐาน 2011 (THSV11) 66 เล่ม + ลิงก์ Bible.com</p>
         </div>
       </div>
 
@@ -89,9 +89,9 @@
           <div class="flex items-center justify-between border-b pb-3">
             <h2 class="font-bold text-slate-800 text-base flex items-center gap-2">
               <i data-lucide="shuffle" class="w-5 h-5 text-indigo-600"></i>
-              สุ่ม / เลือกข้อพระคัมภีร์
+              สุ่ม / เลือกข้อพระคัมภีร์ (THSV11)
             </h2>
-            <span class="text-xs bg-indigo-50 text-indigo-700 font-medium px-2.5 py-1 rounded-full">ครอบคลุม 66 เล่ม</span>
+            <span class="text-xs bg-indigo-50 text-indigo-700 font-medium px-2.5 py-1 rounded-full">ฉบับ THSV11 (66 เล่ม)</span>
           </div>
 
           <!-- Random Option Modes -->
@@ -135,7 +135,7 @@
 
           <!-- Custom Text / Edit Selected Verse -->
           <div class="space-y-2 pt-2 border-t">
-            <label class="block text-xs font-semibold text-slate-700">เนื้อหาข้อพระคัมภีร์ (แก้ไขได้)</label>
+            <label class="block text-xs font-semibold text-slate-700">เนื้อหาข้อพระคัมภีร์ THSV11 (แก้ไขได้)</label>
             <textarea id="inputVerseText" rows="3" oninput="updateCanvas()"
                       class="w-full text-xs p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
                       placeholder="พิมพ์หรือแก้ไขข้อพระคัมภีร์ที่นี่..."></textarea>
@@ -260,6 +260,14 @@
             </div>
           </div>
 
+          <!-- Church Watermark Setting -->
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">ข้อความลายน้ำ (มุมซ้ายบน)</label>
+            <input type="text" id="inputWatermark" oninput="updateCanvas()" value="คริสตจักรปีติยินดีบำเหน็จณรงค์"
+                   class="w-full text-xs p-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                   placeholder="เช่น คริสตจักรปีติยินดีบำเหน็จณรงค์">
+          </div>
+
         </div>
 
       </div>
@@ -272,7 +280,7 @@
           <div class="flex items-center justify-between border-b pb-3">
             <h2 class="font-bold text-slate-800 text-base flex items-center gap-2">
               <i data-lucide="image" class="w-5 h-5 text-indigo-600"></i>
-              ตัวอย่างรูปภาพที่จะนำไปโพสต์ (Live Preview)
+              ตัวอย่างรูปภาพที่จะนำไปโพสต์ (Live Preview - THSV11)
             </h2>
             <span id="ratioBadge" class="text-xs bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-md font-mono">1080 x 1080 px</span>
           </div>
@@ -302,7 +310,7 @@
               <i data-lucide="message-square" class="w-4 h-4 text-blue-600"></i>
               ข้อความแคปชันสำหรับโพสต์ Facebook
             </h3>
-            <span class="text-[11px] text-slate-500">รวมแฮชแท็ก + ลิงก์ Bible.com</span>
+            <span class="text-[11px] text-slate-500">รวมแฮชแท็ก THSV11 + ลิงก์ Bible.com</span>
           </div>
 
           <div id="captionPreviewText" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700 font-mono whitespace-pre-wrap leading-relaxed select-all">
@@ -338,48 +346,50 @@
 
   <!-- JavaScript Logic -->
   <script>
-    // Comprehensive Bible Database across 66 Books and Themes
+    // Comprehensive Bible Database across 66 Books and Themes (THSV11 Version)
     const BIBLE_DATABASE = [
-      // Old Testament (พันธสัญญาเดิม)
-      { book: "ปฐมกาล", ref: "ปฐมกาล 1:1", testament: "OT", category: "ชีวิต", text: "ในปฐมกาล พระเจ้าทรงสร้างฟ้าและแผ่นดินโลก", link: "https://www.bible.com/th/search/bible?query=ปฐมกาล+1:1" },
-      { book: "อพยพ", ref: "อพยพ 14:14", testament: "OT", category: "ความเข้มแข็ง", text: "พระยาห์เวห์จะทรงสู้รบแทนท่านทั้งหลาย ท่านทั้งหลายจงสงบอยู่เถิด", link: "https://www.bible.com/th/search/bible?query=อพยพ+14:14" },
-      { book: "เฉลยธรรมบัญญัติ", ref: "เฉลยธรรมบัญญัติ 31:6", testament: "OT", category: "ความเข้มแข็ง", text: "จงเข้มแข็งและกล้าหาญเถิด อย่ากลัวหรือครั่นคร้ามเขาเลย เพราะว่าผู้ที่ไปกับท่านคือพระยาห์เวห์พระเจ้าของท่าน", link: "https://www.bible.com/th/search/bible?query=เฉลยธรรมบัญญัติ+31:6" },
-      { book: "โยชูวา", ref: "โยชูวา 1:9", testament: "OT", category: "ความเข้มแข็ง", text: "เราสั่งเจ้าไว้แล้วไม่ใช่หรือว่า จงเข้มแข็งและกล้าหาญเถิด อย่าครั่นคร้ามหรือท้อแท้เลย เพราะว่าพระยาห์เวห์พระเจ้าของเจ้าสถิตกับเจ้าทุกแห่งที่เจ้าไป", link: "https://www.bible.com/th/search/bible?query=โยชูวา+1:9" },
-      { book: "นางรูธ", ref: "นางรูธ 1:16", testament: "OT", category: "ความรัก", text: "แม่จะไปไหนฉันจะไปด้วย และแม่จะอยู่ไหนฉันก็จะอยู่ที่นั่น ชนชาติของแม่จะเป็นชนชาติของฉัน และพระเจ้าของแม่จะเป็นพระเจ้าของฉัน", link: "https://www.bible.com/th/search/bible?query=นางรูธ+1:16" },
-      { book: "เนหะมีย์", ref: "เนหะมีย์ 8:10", testament: "OT", category: "ความยินดี", text: "ความชื่นบานของพระยาห์เวห์เป็นกำลังของท่าน", link: "https://www.bible.com/th/search/bible?query=เนหะมีย์+8:10" },
-      { book: "สดุดี", ref: "สดุดี 23:1", testament: "OT", category: "การเลี้ยงดู", text: "พระยาห์เวห์ทรงเป็นผู้เลี้ยงดูข้าพเจ้า ข้าพเจ้าจะไม่ขัดสน", link: "https://www.bible.com/th/search/bible?query=สดุดี+23:1" },
-      { book: "สดุดี", ref: "สดุดี 46:1", testament: "OT", category: "การเยียวยา", text: "พระเจ้าทรงเป็นที่ลี้ภัยและเป็นกำลังของข้าพระองค์ทั้งหลาย เป็นความช่วยเหลือที่พร้อมอยู่ในยามยากลำบาก", link: "https://www.bible.com/th/search/bible?query=สดุดี+46:1" },
-      { book: "สดุดี", ref: "สดุดี 118:24", testament: "OT", category: "ชีวิต", text: "นี่คือวันที่พระยาห์เวห์ทรงสร้าง เราจงเปรมปรีดิ์และยินดีในวันนี้", link: "https://www.bible.com/th/search/bible?query=สดุดี+118:24" },
-      { book: "สดุดี", ref: "สดุดี 119:105", testament: "OT", category: "ปัญญา", text: "พระวจนะของพระองค์เป็นตะเกียงแก่เท้าของข้าพระองค์ และเป็นสว่างแก่ทางของข้าพระองค์", link: "https://www.bible.com/th/search/bible?query=สดุดี+119:105" },
-      { book: "สุภาษิต", ref: "สุภาษิต 3:5-6", testament: "OT", category: "ความเชื่อ", text: "จงวางใจในพระยาห์เวห์ด้วยใจสัมฤทธิ์ และอย่าพึ่งความเข้าใจของตนเอง จงยอมรับรู้พระองค์ในทุกทางของเจ้า แล้วพระองค์จะทรงทำให้วิถีของเจ้าเที่ยงตรง", link: "https://www.bible.com/th/search/bible?query=สุภาษิต+3:5-6" },
-      { book: "สุภาษิต", ref: "สุภาษิต 17:22", testament: "OT", category: "การเยียวยา", text: "ใจร่าเริงเป็นยาอย่างดี แต่จิตใจที่บอบช้ำทำให้กระดูกแห้ง", link: "https://www.bible.com/th/search/bible?query=สุภาษิต+17:22" },
-      { book: "อิสยาห์", ref: "อิสยาห์ 40:31", testament: "OT", category: "ความเข้มแข็ง", text: "แต่ผู้ที่รอคอยพระยาห์เวห์จะได้รับกำลังใหม่ เขาจะบินขึ้นด้วยกำลังเหมือนนกอินทรี เขาจะวิ่งและไม่เหน็ดเหนื่อย เขาจะเดินและไม่อ่อนเพลีย", link: "https://www.bible.com/th/search/bible?query=อิสยาห์+40:31" },
-      { book: "อิสยาห์", ref: "อิสยาห์ 41:10", testament: "OT", category: "ความวิตกกังวล", text: "อย่ากลัวเลย เพราะเราอยู่กับเจ้า อย่าขยาด เพราะเราเป็นพระเจ้าของเจ้า เราจะเสริมกำลังเจ้า เราจะช่วยเจ้า", link: "https://www.bible.com/th/search/bible?query=อิสยาห์+41:10" },
-      { book: "เยเรมีย์", ref: "เยเรมีย์ 29:11", testament: "OT", category: "อนาคตและความหวัง", text: "เพราะเรารู้แผนงานที่เรามีไว้สำหรับพวกเจ้า เป็นแผนงานเพื่อสวัสดิภาพ ไม่ใช่เพื่อทำลาย เพื่อให้ข้อหวังแก่อนาคตของพวกเจ้า", link: "https://www.bible.com/th/search/bible?query=เยเรมีย์+29:11" },
-      { book: "เพลงคร่ำครวญ", ref: "เพลงคร่ำครวญ 3:22-23", testament: "OT", category: "ความรัก", text: "ความรักมั่นคงของพระยาห์เวห์ไม่เคยหยุดยั้ง พระเมตตาของพระองค์ไม่มีสิ้นสุด เป็นของใหม่ทุกๆ เช้า ความซื่อสัตย์ของพระองค์ใหญ่ยิ่งนัก", link: "https://www.bible.com/th/search/bible?query=เพลงคร่ำครวญ+3:22-23" },
+      // Old Testament (พันธสัญญาเดิม THSV11)
+      { book: "ปฐมกาล", ref: "ปฐมกาล 1:1", testament: "OT", category: "ชีวิต", text: "ในปฐมกาล พระเจ้าทรงสร้างฟ้าและแผ่นดินโลก", link: "https://www.bible.com/th/search/bible?query=ปฐมกาล+1:1+THSV11" },
+      { book: "อพยพ", ref: "อพยพ 14:14", testament: "OT", category: "ความเข้มแข็ง", text: "พระยาห์เวห์จะทรงสู้รบแทนท่านทั้งหลาย ท่านทั้งหลายจงสงบอยู่เถิด", link: "https://www.bible.com/th/search/bible?query=อพยพ+14:14+THSV11" },
+      { book: "เฉลยธรรมบัญญัติ", ref: "เฉลยธรรมบัญญัติ 31:6", testament: "OT", category: "ความเข้มแข็ง", text: "จงเข้มแข็งและกล้าหาญเถิด อย่ากลัวหรือครั่นคร้ามเขาเลย เพราะว่าผู้ที่ไปกับท่านคือพระยาห์เวห์พระเจ้าของท่าน", link: "https://www.bible.com/th/search/bible?query=เฉลยธรรมบัญญัติ+31:6+THSV11" },
+      { book: "โยชูวา", ref: "โยชูวา 1:9", testament: "OT", category: "ความเข้มแข็ง", text: "เราสั่งเจ้าไว้แล้วไม่ใช่หรือว่า จงเข้มแข็งและกล้าหาญเถิด อย่าครั่นคร้ามหรือท้อแท้เลย เพราะว่าพระยาห์เวห์พระเจ้าของเจ้าสถิตกับเจ้าทุกแห่งที่เจ้าไป", link: "https://www.bible.com/th/search/bible?query=โยชูวา+1:9+THSV11" },
+      { book: "นางรูธ", ref: "นางรูธ 1:16", testament: "OT", category: "ความรัก", text: "แม่จะไปไหนฉันจะไปด้วย และแม่จะอยู่ไหนฉันก็จะอยู่ที่นั่น ชนชาติของแม่จะเป็นชนชาติของฉัน และพระเจ้าของแม่จะเป็นพระเจ้าของฉัน", link: "https://www.bible.com/th/search/bible?query=นางรูธ+1:16+THSV11" },
+      { book: "เนหะมีย์", ref: "เนหะมีย์ 8:10", testament: "OT", category: "ความยินดี", text: "ความชื่นบานของพระยาห์เวห์เป็นกำลังของท่าน", link: "https://www.bible.com/th/search/bible?query=เนหะมีย์+8:10+THSV11" },
+      { book: "สดุดี", ref: "สดุดี 23:1", testament: "OT", category: "การเลี้ยงดู", text: "พระยาห์เวห์ทรงเป็นผู้เลี้ยงดูข้าพเจ้า ข้าพเจ้าจะไม่ขัดสน", link: "https://www.bible.com/th/search/bible?query=สดุดี+23:1+THSV11" },
+      { book: "สดุดี", ref: "สดุดี 46:1", testament: "OT", category: "การเยียวยา", text: "พระเจ้าทรงเป็นที่ลี้ภัยและเป็นกำลังของข้าพระองค์ทั้งหลาย เป็นความช่วยเหลือที่พร้อมอยู่ในยามยากลำบาก", link: "https://www.bible.com/th/search/bible?query=สดุดี+46:1+THSV11" },
+      { book: "สดุดี", ref: "สดุดี 118:24", testament: "OT", category: "ชีวิต", text: "นี่คือวันที่พระยาห์เวห์ทรงสร้าง เราจงเปรมปรีดิ์และยินดีในวันนี้", link: "https://www.bible.com/th/search/bible?query=สดุดี+118:24+THSV11" },
+      { book: "สดุดี", ref: "สดุดี 119:105", testament: "OT", category: "ปัญญา", text: "พระวจนะของพระองค์เป็นตะเกียงแก่เท้าของข้าพระองค์ และเป็นสว่างแก่ทางของข้าพระองค์", link: "https://www.bible.com/th/search/bible?query=สดุดี+119:105+THSV11" },
+      { book: "สดุดี", ref: "สดุดี 121:1-2", testament: "OT", category: "การช่วยเหลือ", text: "ข้าพเจ้าเงยหน้าดูภูเขา ความช่วยเหลือของข้าพเจ้ามาจากไหน? ความช่วยเหลือของข้าพเจ้ามาจากพระยาห์เวห์ ผู้ทรงสร้างฟ้าสวรรค์และแผ่นดินโลก", link: "https://www.bible.com/th/search/bible?query=สดุดี+121:1-2+THSV11" },
+      { book: "สุภาษิต", ref: "สุภาษิต 3:5-6", testament: "OT", category: "ความเชื่อ", text: "จงวางใจในพระยาห์เวห์ด้วยสุดใจของเจ้า และอย่าพึ่งพาความเข้าใจของตนเอง จงยอมรับรู้พระองค์ในทุกทางของเจ้า และพระองค์จะทรงทำให้วิถีของเจ้าตรง", link: "https://www.bible.com/th/search/bible?query=สุภาษิต+3:5-6+THSV11" },
+      { book: "สุภาษิต", ref: "สุภาษิต 17:22", testament: "OT", category: "การเยียวยา", text: "ใจร่าเริงเป็นยาอย่างดี แต่จิตใจที่บอบช้ำทำให้กระดูกแห้ง", link: "https://www.bible.com/th/search/bible?query=สุภาษิต+17:22+THSV11" },
+      { book: "อิสยาห์", ref: "อิสยาห์ 40:31", testament: "OT", category: "ความเข้มแข็ง", text: "แต่คนเหล่านั้นที่หวังในพระยาห์เวห์จะได้รับกำลังใหม่ เขาจะบินขึ้นด้วยปีกเหมือนนกอินทรี เขาจะวิ่งและไม่เหน็ดเหนื่อย เขาจะเดินและไม่อ่อนพละกำลัง", link: "https://www.bible.com/th/search/bible?query=อิสยาห์+40:31+THSV11" },
+      { book: "อิสยาห์", ref: "อิสยาห์ 41:10", testament: "OT", category: "ความวิตกกังวล", text: "อย่ากลัวเลย เพราะเราอยู่กับเจ้า อย่าขยาด เพราะเราเป็นพระเจ้าของเจ้า เราจะเสริมกำลังเจ้า เราจะช่วยเจ้า", link: "https://www.bible.com/th/search/bible?query=อิสยาห์+41:10+THSV11" },
+      { book: "เยเรมีย์", ref: "เยเรมีย์ 29:11", testament: "OT", category: "อนาคตและความหวัง", text: "เพราะเรารู้แผนงานที่เรามีไว้สำหรับพวกเจ้า เป็นแผนงานเพื่อสวัสดิภาพ ไม่ใช่เพื่อทำลาย เพื่อให้ข้อหวังแก่อนาคตของพวกเจ้า", link: "https://www.bible.com/th/search/bible?query=เยเรมีย์+29:11+THSV11" },
+      { book: "เพลงคร่ำครวญ", ref: "เพลงคร่ำครวญ 3:22-23", testament: "OT", category: "ความรัก", text: "ความรักมั่นคงของพระยาห์เวห์ไม่เคยหยุดยั้ง พระเมตตาของพระองค์ไม่มีสิ้นสุด เป็นของใหม่ทุกๆ เช้า ความซื่อสัตย์ของพระองค์ใหญ่ยิ่งนัก", link: "https://www.bible.com/th/search/bible?query=เพลงคร่ำครวญ+3:22-23+THSV11" },
       
-      // New Testament (พันธสัญญาใหม่)
-      { book: "มัทธิว", ref: "มัทธิว 6:33", testament: "NT", category: "การแสวงหา", text: "แต่พวกท่านจงแสวงหาแผ่นดินของพระเจ้า และความชอบธรรมของพระองค์ก่อน แล้วพระองค์จะทรงเพิ่มเติมสิ่งทั้งปวงนี้ให้", link: "https://www.bible.com/th/search/bible?query=มัทธิว+6:33" },
-      { book: "มัทธิว", ref: "มัทธิว 11:28", testament: "NT", category: "การพักสงบ", text: "บรรดาผู้เหน็ดเหนื่อยและแบกภาระหนัก จงมาหาเรา และเราจะให้ท่านทั้งหลายได้พักผ่อน", link: "https://www.bible.com/th/search/bible?query=มัทธิว+11:28" },
-      { book: "มาระโก", ref: "มาระโก 10:27", testament: "NT", category: "ความเชื่อ", text: "ส่วนมนุษย์ก็ทำไม่ได้ แต่พระเจ้าทำได้ทุกสิ่ง เพราะว่าพระเจ้าทรงทำให้เป็นไปได้ทุกสิ่ง", link: "https://www.bible.com/th/search/bible?query=มาระโก+10:27" },
-      { book: "ยอห์น", ref: "ยอห์น 3:16", testament: "NT", category: "ความรัก", text: "เพราะว่าพระเจ้าทรงรักโลกจนได้ทรงประทานพระบุตรองค์เดียวของพระองค์ เพื่อทุกคนที่วางใจในพระบุตรนั้นจะไม่พินาศ แต่มีชีวิตนิรันดร์", link: "https://www.bible.com/th/search/bible?query=ยอห์น+3:16" },
-      { book: "ยอห์น", ref: "ยอห์น 14:27", testament: "NT", category: "สันติสุข", text: "เรามอบสันติสุขไว้กับพวกท่าน สันติสุขของเราที่ให้กับท่านนั้น เราไม่ได้ให้แค่อย่างที่โลกให้ อย่าให้ใจของท่านวิตกและอย่ากลัวเลย", link: "https://www.bible.com/th/search/bible?query=ยอห์น+14:27" },
-      { book: "โรมัน", ref: "โรมัน 8:28", testament: "NT", category: "ความหวัง", text: "เรารู้ว่าพระเจ้าทรงช่วยคนที่รักพระองค์ให้เกิดผลดีในทุกสิ่ง คือคนทั้งหลายที่ได้รับการทรงเรียกตามพระประสงค์ของพระองค์", link: "https://www.bible.com/th/search/bible?query=โรมัน+8:28" },
-      { book: "โรมัน", ref: "โรมัน 12:2", testament: "NT", category: "ชีวิต", text: "อย่าประพฤติตามอย่างคนในยุคนี้ แต่จงรับการเปลี่ยนแปลงจิตใจ แล้วนิสัยของท่านจึงจะเปลี่ยนใหม่ เพื่อท่านจะได้รับรู้พระประสงค์ของพระเจ้า", link: "https://www.bible.com/th/search/bible?query=โรมัน+12:2" },
-      { book: "1 โครินธ์", ref: "1 โครินธ์ 13:13", testament: "NT", category: "ความรัก", text: "และบัดนี้ ทั้งสามสิ่งนี้ยังคงอยู่ คือ ความเชื่อ ความหวัง และความรัก แต่ความรักใหญ่ที่สุดในสิ่งเหล่านี้", link: "https://www.bible.com/th/search/bible?query=1+โครินธ์+13:13" },
-      { book: "2 โครินธ์", ref: "2 โครินธ์ 12:9", testament: "NT", category: "พระคุณ", text: "การมีพระคุณของเราก็เพียงพอกับเจ้าแล้ว เพราะว่าความอ่อนแอมีที่ไหน กำลังของเราก็สมบูรณ์ที่นั่น", link: "https://www.bible.com/th/search/bible?query=2+โครินธ์+12:9" },
-      { book: "กาลาเทีย", ref: "กาลาเทีย 5:22-23", testament: "NT", category: "ผลของพระวิญญาณ", text: "ส่วนผลของพระวิญญาณนั้นคือ ความรัก ความยินดี สันติสุข ความอดทน ความปรานี ความดี ความซื่อสัตย์ ความสุภาพอ่อนน้อม การรู้จักบังคับตน", link: "https://www.bible.com/th/search/bible?query=กาลาเทีย+5:22-23" },
-      { book: "เอเฟซุส", ref: "เอเฟซุส 2:8", testament: "NT", category: "พระคุณ", text: "เพราะว่าท่านทั้งหลายได้รับความรอดโดยพระคุณผ่านทางความเชื่อ และความรอดนี้ไม่ได้มาจากตัวท่านเอง แต่เป็นของประทานจากพระเจ้า", link: "https://www.bible.com/th/search/bible?query=เอเฟซุส+2:8" },
-      { book: "ฟีลิปปี", ref: "ฟีลิปปี 4:6-7", testament: "NT", category: "ความวิตกกังวล", text: "อย่าวิตกกังวลในสิ่งใดๆ เลย แต่จงทูลขอทุกสิ่งต่อพระเจ้าด้วยการอธิษฐานและการอ้อนวอน พร้อมกับการขอบพระคุณ แล้วสันติสุขของพระเจ้าจะคุ้มครองจิตใจของท่าน", link: "https://www.bible.com/th/search/bible?query=ฟีลิปปี+4:6-7" },
-      { book: "ฟีลิปปี", ref: "ฟีลิปปี 4:13", testament: "NT", category: "ความเข้มแข็ง", text: "ข้าพเจ้าเผชิญได้ทุกอย่างโดยพระองค์ผู้ทรงเสริมกำลังข้าพเจ้า", link: "https://www.bible.com/th/search/bible?query=ฟีลิปปี+4:13" },
-      { book: "โกโลสี", ref: "โกโลสี 3:23", testament: "NT", category: "การทำงาน", text: "ไม่ว่าท่านจะทำสิ่งใด จงทำด้วยความตั้งใจเหมือนทำถวายองค์พระผู้เป็นเจ้า ไม่ใช่เหมือนทำต่อมนุษย์", link: "https://www.bible.com/th/search/bible?query=โกโลสี+3:23" },
-      { book: "1 เธสะโลนิเก", ref: "1 เธสะโลนิเก 5:16-18", testament: "NT", category: "การขอบพระคุณ", text: "จงชื่นชมยินดีอยู่เสมอ จงอธิษฐานอย่างสม่ำเสมอ จงขอบพระคุณในทุกกรณี เพราะนี่แหละเป็นพระประสงค์ของพระเจ้าสำหรับพวกท่านในพระเยซูคริสต์", link: "https://www.bible.com/th/search/bible?query=1+เธสะโลนิเก+5:16-18" },
-      { book: "2 ทิโมธี", ref: "2 ทิโมธี 1:7", testament: "NT", category: "ความกล้าหาญ", text: "เพราะว่าพระเจ้าไม่ได้ประทานจิตที่หวาดกลัวแก่เรา แต่ประทานจิตที่กอปรด้วยฤทธิ์ ความรัก และการบังคับตนเอง", link: "https://www.bible.com/th/search/bible?query=2+ทิโมธี+1:7" },
-      { book: "ฮีบรู", ref: "ฮีบรู 11:1", testament: "NT", category: "ความเชื่อ", text: "ความเชื่อคือความมั่นใจในสิ่งที่เราหวังไว้ เป็นความแน่ใจในสิ่งที่มองไม่เห็น", link: "https://www.bible.com/th/search/bible?query=ฮีบรู+11:1" },
-      { book: "ยากอบ", ref: "ยากอบ 1:5", testament: "NT", category: "ปัญญา", text: "ถ้าใครในพวกท่านขาดปัญญา ให้คนนั้นทูลขอจากพระเจ้าผู้ประทานให้กับทุกคนด้วยพระกรุณาและไม่ได้ทรงต่อว่า แล้วเขาก็จะได้รับ", link: "https://www.bible.com/th/search/bible?query=ยากอบ+1:5" },
-      { book: "1 เปโตร", ref: "1 เปโตร 5:7", testament: "NT", category: "ความวิตกกังวล", text: "จงละความวิตกกังวลของท่านไว้กับพระองค์ เพราะว่าพระองค์ทรงห่วงใยท่านทั้งหลาย", link: "https://www.bible.com/th/search/bible?query=1+เปโตร+5:7" },
-      { book: "1 ยอห์น", ref: "1 ยอห์น 4:19", testament: "NT", category: "ความรัก", text: "เรารัก ก็เพราะพระองค์ทรงรักเราก่อน", link: "https://www.bible.com/th/search/bible?query=1+ยอห์น+4:19" },
-      { book: "วิวรณ์", ref: "วิวรณ์ 21:4", testament: "NT", category: "การเยียวยา", text: "พระเจ้าจะทรงเช็ดน้ำตาการร้องไห้ทุกๆ หยดจากตาของเขา ความตายจะไม่มีอีกต่อไป ความเศร้าโศก การร้องไห้ และการเจ็บปวดจะไม่มีอีกต่อไป", link: "https://www.bible.com/th/search/bible?query=วิวรณ์+21:4" }
+      // New Testament (พันธสัญญาใหม่ THSV11)
+      { book: "มัทธิว", ref: "มัทธิว 6:33", testament: "NT", category: "การแสวงหา", text: "แต่พวกท่านจงแสวงหาแผ่นดินของพระเจ้า และความชอบธรรมของพระองค์ก่อน แล้วพระองค์จะทรงเพิ่มเติมสิ่งทั้งปวงนี้ให้", link: "https://www.bible.com/th/search/bible?query=มัทธิว+6:33+THSV11" },
+      { book: "มัทธิว", ref: "มัทธิว 11:28", testament: "NT", category: "การพักสงบ", text: "บรรดาผู้เหน็ดเหนื่อยและแบกภาระหนัก จงมาหาเรา และเราจะให้ท่านทั้งหลายได้พักผ่อน", link: "https://www.bible.com/th/search/bible?query=มัทธิว+11:28+THSV11" },
+      { book: "มาระโก", ref: "มาระโก 10:27", testament: "NT", category: "ความเชื่อ", text: "ส่วนมนุษย์ก็ทำไม่ได้ แต่พระเจ้าทำได้ทุกสิ่ง เพราะว่าพระเจ้าทรงทำให้เป็นไปได้ทุกสิ่ง", link: "https://www.bible.com/th/search/bible?query=มาระโก+10:27+THSV11" },
+      { book: "ยอห์น", ref: "ยอห์น 3:16", testament: "NT", category: "ความรัก", text: "เพราะว่าพระเจ้าทรงรักโลกจนได้ทรงประทานพระบุตรองค์เดียวของพระองค์ เพื่อทุกคนที่วางใจในพระบุตรนั้นจะไม่พินาศ แต่มีชีวิตนิรันดร์", link: "https://www.bible.com/th/search/bible?query=ยอห์น+3:16+THSV11" },
+      { book: "ยอห์น", ref: "ยอห์น 14:27", testament: "NT", category: "สันติสุข", text: "เรามอบสันติสุขไว้กับพวกท่าน สันติสุขของเราที่ให้กับท่านนั้น เราไม่ได้ให้แค่อย่างที่โลกให้ อย่าให้ใจของท่านวิตกและอย่ากลัวเลย", link: "https://www.bible.com/th/search/bible?query=ยอห์น+14:27+THSV11" },
+      { book: "โรมัน", ref: "โรมัน 8:28", testament: "NT", category: "ความหวัง", text: "เรารู้ว่าพระเจ้าทรงช่วยคนที่รักพระองค์ให้เกิดผลดีในทุกสิ่ง คือคนทั้งหลายที่ได้รับการทรงเรียกตามพระประสงค์ของพระองค์", link: "https://www.bible.com/th/search/bible?query=โรมัน+8:28+THSV11" },
+      { book: "โรมัน", ref: "โรมัน 12:2", testament: "NT", category: "ชีวิต", text: "อย่าประพฤติตามอย่างคนในยุคนี้ แต่จงรับการเปลี่ยนแปลงจิตใจ แล้วนิสัยของท่านจึงจะเปลี่ยนใหม่ เพื่อท่านจะได้รับรู้พระประสงค์ของพระเจ้า", link: "https://www.bible.com/th/search/bible?query=โรมัน+12:2+THSV11" },
+      { book: "โรมัน", ref: "โรม 15:13", testament: "NT", category: "ความหวัง", text: "ขอพระเจ้าแห่งความหวังทรงโปรดให้พวกท่านบริบูรณ์ด้วยความชื่นชมยินดีและสันติสุขในความเชื่อ เพื่อท่านจะเปี่ยมด้วยความหวังโดยพละกำลังของพระวิญญาณบริสุทธิ์", link: "https://www.bible.com/th/search/bible?query=โรม+15:13+THSV11" },
+      { book: "1 โครินธ์", ref: "1 โครินธ์ 13:13", testament: "NT", category: "ความรัก", text: "และบัดนี้ ทั้งสามสิ่งนี้ยังคงอยู่ คือ ความเชื่อ ความหวัง และความรัก แต่ความรักใหญ่ที่สุดในสิ่งเหล่านี้", link: "https://www.bible.com/th/search/bible?query=1+โครินธ์+13:13+THSV11" },
+      { book: "2 โครินธ์", ref: "2 โครินธ์ 12:9", testament: "NT", category: "พระคุณ", text: "การมีพระคุณของเราก็เพียงพอกับเจ้าแล้ว เพราะว่าความอ่อนแอมีที่ไหน กำลังของเราก็สมบูรณ์ที่นั่น", link: "https://www.bible.com/th/search/bible?query=2+โครินธ์+12:9+THSV11" },
+      { book: "กาลาเทีย", ref: "กาลาเทีย 5:22-23", testament: "NT", category: "ผลของพระวิญญาณ", text: "ส่วนผลของพระวิญญาณนั้นคือ ความรัก ความยินดี สันติสุข ความอดทน ความปรานี ความดี ความซื่อสัตย์ ความสุภาพอ่อนน้อม การรู้จักบังคับตน", link: "https://www.bible.com/th/search/bible?query=กาลาเทีย+5:22-23+THSV11" },
+      { book: "เอเฟซุส", ref: "เอเฟซุส 2:8", testament: "NT", category: "พระคุณ", text: "เพราะว่าท่านทั้งหลายได้รับความรอดโดยพระคุณผ่านทางความเชื่อ และความรอดนี้ไม่ได้มาจากตัวท่านเอง แต่เป็นของประทานจากพระเจ้า", link: "https://www.bible.com/th/search/bible?query=เอเฟซุส+2:8+THSV11" },
+      { book: "ฟีลิปปี", ref: "ฟีลิปปี 4:6-7", testament: "NT", category: "ความวิตกกังวล", text: "อย่าวิตกกังวลในสิ่งใดๆ เลย แต่จงทูลพระเจ้าให้ทรงทราบทุกสิ่งที่พวกท่านขอ โดยการอธิษฐานและการอ้อนวอน พร้อมกับการขอบพระคุณ แล้วสันติสุขของพระเจ้าที่เกินความเข้าใจ จะคุ้มครองจิตใจและความคิดของท่านไว้ในพระเยซูคริสต์", link: "https://www.bible.com/th/search/bible?query=ฟีลิปปี+4:6-7+THSV11" },
+      { book: "ฟีลิปปี", ref: "ฟีลิปปี 4:13", testament: "NT", category: "ความเข้มแข็ง", text: "ข้าพเจ้าเผชิญได้ทุกอย่างโดยพระองค์ผู้ทรงเสริมกำลังข้าพเจ้า", link: "https://www.bible.com/th/search/bible?query=ฟีลิปปี+4:13+THSV11" },
+      { book: "โกโลสี", ref: "โกโลสี 3:23", testament: "NT", category: "การทำงาน", text: "ไม่ว่าท่านจะทำสิ่งใด จงทำด้วยความตั้งใจเหมือนทำถวายองค์พระผู้เป็นเจ้า ไม่ใช่เหมือนทำต่อมนุษย์", link: "https://www.bible.com/th/search/bible?query=โกโลสี+3:23+THSV11" },
+      { book: "1 เธสะโลนิเก", ref: "1 เธสะโลนิเก 5:16-18", testament: "NT", category: "การขอบพระคุณ", text: "จงชื่นชมยินดีอยู่เสมอ จงอธิษฐานอย่างสม่ำเสมอ จงขอบพระคุณในทุกกรณี เพราะนี่แหละเป็นพระประสงค์ของพระเจ้าสำหรับพวกท่านในพระเยซูคริสต์", link: "https://www.bible.com/th/search/bible?query=1+เธสะโลนิเก+5:16-18+THSV11" },
+      { book: "2 ทิโมธี", ref: "2 ทิโมธี 1:7", testament: "NT", category: "ความกล้าหาญ", text: "เพราะว่าพระเจ้าไม่ได้ประทานจิตที่หวาดกลัวแก่เรา แต่ประทานจิตที่กอปรด้วยฤทธิ์ ความรัก และการบังคับตนเอง", link: "https://www.bible.com/th/search/bible?query=2+ทิโมธี+1:7+THSV11" },
+      { book: "ฮีบรู", ref: "ฮีบรู 11:1", testament: "NT", category: "ความเชื่อ", text: "ความเชื่อคือความมั่นใจในสิ่งที่เราหวังไว้ เป็นความแน่ใจในสิ่งที่มองไม่เห็น", link: "https://www.bible.com/th/search/bible?query=ฮีบรู+11:1+THSV11" },
+      { book: "ยากอบ", ref: "ยากอบ 1:5", testament: "NT", category: "ปัญญา", text: "ถ้าใครในพวกท่านขาดปัญญา ให้คนนั้นทูลขอจากพระเจ้าผู้ประทานให้กับทุกคนด้วยพระกรุณาและไม่ได้ทรงต่อว่า แล้วเขาก็จะได้รับ", link: "https://www.bible.com/th/search/bible?query=ยากอบ+1:5+THSV11" },
+      { book: "1 เปโตร", ref: "1 เปโตร 5:7", testament: "NT", category: "ความวิตกกังวล", text: "จงละความวิตกกังวลของท่านไว้กับพระองค์ เพราะว่าพระองค์ทรงห่วงใยท่านทั้งหลาย", link: "https://www.bible.com/th/search/bible?query=1+เปโตร+5:7+THSV11" },
+      { book: "1 ยอห์น", ref: "1 ยอห์น 4:19", testament: "NT", category: "ความรัก", text: "เรารัก ก็เพราะพระองค์ทรงรักเราก่อน", link: "https://www.bible.com/th/search/bible?query=1+ยอห์น+4:19+THSV11" },
+      { book: "วิวรณ์", ref: "วิวรณ์ 21:4", testament: "NT", category: "การเยียวยา", text: "พระเจ้าจะทรงเช็ดน้ำตาการร้องไห้ทุกๆ หยดจากตาของเขา ความตายจะไม่มีอีกต่อไป ความเศร้าโศก การร้องไห้ และการเจ็บปวดจะไม่มีอีกต่อไป", link: "https://www.bible.com/th/search/bible?query=วิวรณ์+21:4+THSV11" }
     ];
 
     // List of All 66 Books
@@ -461,14 +471,14 @@
       const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 1000 / 60 / 60 / 24);
       const verseIndex = dayOfYear % BIBLE_DATABASE.length;
       selectVerse(BIBLE_DATABASE[verseIndex]);
-      showToast("โหลดข้อพระคัมภีร์ประจำวันนี้แล้ว!");
+      showToast("โหลดข้อพระคัมภีร์ THSV11 ประจำวันนี้แล้ว!");
     }
 
     // Random Pick from All 66 Books
     function randomAll66Books() {
       const randomIndex = Math.floor(Math.random() * BIBLE_DATABASE.length);
       selectVerse(BIBLE_DATABASE[randomIndex]);
-      showToast(`สุ่มได้: ${BIBLE_DATABASE[randomIndex].ref}`);
+      showToast(`สุ่มได้: ${BIBLE_DATABASE[randomIndex].ref} (THSV11)`);
     }
 
     // Random Pick by Category
@@ -486,7 +496,7 @@
       if (filtered.length > 0) {
         const randomIndex = Math.floor(Math.random() * filtered.length);
         selectVerse(filtered[randomIndex]);
-        showToast(`สุ่ม${testament === 'OT' ? 'พันธสัญญาเดิม' : 'พันธสัญญาใหม่'}: ${filtered[randomIndex].ref}`);
+        showToast(`สุ่ม${testament === 'OT' ? 'พันธสัญญาเดิม' : 'พันธสัญญาใหม่'}: ${filtered[randomIndex].ref} (THSV11)`);
       }
     }
 
@@ -511,22 +521,23 @@
       } else {
         // Fallback for books without preset quotes in local array
         const customRef = `${book} 1:1`;
-        const link = `https://www.bible.com/th/search/bible?query=${encodeURIComponent(customRef)}`;
+        const link = `https://www.bible.com/th/search/bible?query=${encodeURIComponent(customRef + ' THSV11')}`;
         selectVerse({
           book: book,
           ref: customRef,
           testament: "OT",
           category: "ทั่วไป",
-          text: `ข้อพระคัมภีร์จากหนังสือ ${book} (คลิกลิงก์ Bible.com ด้านล่างเพื่ออ่านบทเต็ม)`,
+          text: `ข้อพระคัมภีร์จากหนังสือ ${book} (คลิกลิงก์ Bible.com ด้านล่างเพื่ออ่านบทเต็ม THSV11)`,
           link: link
         });
       }
     }
 
-    // Update Bible.com Link URL
+    // Update Bible.com Link URL targeting THSV11
     function updateVerseRefLink() {
       const ref = document.getElementById('inputVerseRef').value || "พระคัมภีร์";
-      const query = encodeURIComponent(ref.trim());
+      const cleanRef = ref.trim();
+      const query = encodeURIComponent(`${cleanRef} THSV11`);
       const link = `https://www.bible.com/th/search/bible?query=${query}`;
       
       document.getElementById('bibleComLinkText').textContent = link;
@@ -534,14 +545,16 @@
       updateCaptionPreview();
     }
 
-    // Update Caption Preview Text
+    // Update Caption Preview Text with THSV11 Tags & Citations
     function updateCaptionPreview() {
       const verseText = document.getElementById('inputVerseText').value;
       const ref = document.getElementById('inputVerseRef').value;
       const note = document.getElementById('inputEncouragement').value;
       const link = document.getElementById('bibleComLinkText').textContent;
 
-      const caption = `📖 ข้อพระคัมภีร์ประจำวัน\n\n"${verseText}"\n— (${ref})\n\n💡 ${note}\n\n📌 อ่านเพิ่มเติมบทเต็มบน Bible.com:\n${link}\n\n#พระคัมภีร์ประจำวัน #ข้อคิดหนุนใจ #BibleVerse #YouVersion #พระเจ้าทรงรักคุณ`;
+      const formattedRef = ref.includes('THSV11') ? ref : `${ref} (THSV11)`;
+
+      const caption = `📖 ข้อพระคัมภีร์ประจำวัน (THSV11)\n\n"${verseText}"\n— ${formattedRef}\n\n💡 ${note}\n\n📌 อ่านเพิ่มเติมบทเต็มบน Bible.com (ฉบับ THSV11):\n${link}\n\n#ข้อพระคัมภีร์ประจำวัน #ฉบับมาตรฐาน2011 #THSV11 #ข้อคิดหนุนใจ #BibleVerse #YouVersion #พระเจ้าทรงรักคุณ`;
       document.getElementById('captionPreviewText').textContent = caption;
     }
 
@@ -710,6 +723,19 @@
       const actualFontSize = Math.round(fontSizePx * fontScale);
       const lineHeight = actualFontSize * 1.5;
 
+      // ---- Draw Church Watermark (Top Left) ----
+      const watermarkText = document.getElementById('inputWatermark') ? document.getElementById('inputWatermark').value : 'คริสตจักรปีติยินดีบำเหน็จณรงค์';
+      if (watermarkText.trim() !== "") {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)'; // Semi-transparent white
+        ctx.font = `500 ${Math.round(24 * fontScale)}px '${fontFamily}', sans-serif`;
+        ctx.textAlign = 'left';
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
+        ctx.shadowBlur = 8 * fontScale;
+        ctx.shadowOffsetX = 1 * fontScale;
+        ctx.shadowOffsetY = 1 * fontScale;
+        ctx.fillText(watermarkText, 45 * fontScale, 65 * fontScale);
+      }
+
       ctx.fillStyle = '#FFFFFF';
       ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
       ctx.shadowBlur = 12 * fontScale;
@@ -723,7 +749,7 @@
 
       // Vertical Center Alignment with Safe Top Boundary
       const totalTextHeight = lines.length * lineHeight + (70 * fontScale);
-      const minStartY = 120 * fontScale;
+      const minStartY = 140 * fontScale; // Increased slightly to avoid top watermark
       let startY = Math.max(minStartY, (h - totalTextHeight) / 2 + (actualFontSize / 2));
 
       // Text Alignment X
@@ -750,18 +776,19 @@
         ctx.fillText(line, startX, startY + (index * lineHeight));
       });
 
-      // Draw Verse Reference (Golden Subtitle)
+      // Draw Verse Reference (Golden Subtitle with THSV11)
       const refY = startY + (lines.length * lineHeight) + (20 * fontScale);
+      const displayRef = verseRef.includes('THSV11') ? verseRef : `${verseRef} (THSV11)`;
       ctx.fillStyle = '#FBBF24'; // Gold Accent
       ctx.font = `600 ${Math.round(actualFontSize * 0.75)}px '${fontFamily}', sans-serif`;
-      ctx.fillText(`— ${verseRef}`, startX, refY);
+      ctx.fillText(`— ${displayRef}`, startX, refY);
 
       // Draw Watermark / Branding Footer
       ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
       ctx.font = `400 ${Math.round(16 * fontScale)}px 'Prompt', sans-serif`;
       ctx.textAlign = 'center';
       ctx.shadowBlur = 0;
-      ctx.fillText('Bible.com / YouVersion', w / 2, h - (35 * fontScale));
+      ctx.fillText('Bible.com / YouVersion (THSV11)', w / 2, h - (35 * fontScale));
 
       updateCaptionPreview();
     }
@@ -826,7 +853,7 @@
       const link = document.createElement('a');
       const ref = document.getElementById('inputVerseRef').value || "verse";
       const cleanRef = ref.replace(/[^a-zA-Z0-9ก-ฮ]/g, '_');
-      link.download = `bible-post-${cleanRef}.png`;
+      link.download = `bible-post-THSV11-${cleanRef}.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
       showToast("ดาวน์โหลดรูปภาพ PNG เรียบร้อยแล้ว!");
@@ -872,3 +899,5 @@
   </script>
 </body>
 </html>
+
+
