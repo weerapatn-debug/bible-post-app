@@ -298,18 +298,26 @@
           </div>
 
           <!-- Canvas Preview Container -->
-          <div class="flex justify-center items-center bg-slate-900/5 p-3 rounded-xl min-h-[380px] overflow-hidden">
+          <div class="flex justify-center items-center bg-slate-900/5 p-3 rounded-xl min-h-[380px] overflow-hidden relative">
             <canvas id="postCanvas" class="max-w-full max-h-[500px] rounded-lg shadow-lg border border-slate-200 object-contain transition-all duration-300"></canvas>
+            
+            <!-- Helper text for iPad Users overlaying the canvas preview briefly -->
+            <div id="ipadHint" class="absolute inset-0 pointer-events-none flex items-center justify-center opacity-0 transition-opacity duration-500">
+               <span class="bg-slate-900/80 text-white text-xs px-4 py-2 rounded-full font-medium shadow-lg backdrop-blur-sm">
+                 <i data-lucide="touchpad" class="w-4 h-4 inline-block align-text-bottom mr-1"></i>
+                 แตะค้างที่รูปภาพเพื่อบันทึก
+               </span>
+            </div>
           </div>
 
           <!-- Action Buttons Bar -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-            <button onclick="downloadImage()" class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-3 px-4 rounded-xl shadow-md transition">
-              <i data-lucide="download" class="w-5 h-5"></i>
-              ดาวน์โหลดรูปภาพ (PNG)
+            <button onclick="downloadImage()" class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-3 px-4 rounded-xl shadow-md transition relative overflow-hidden group">
+              <i data-lucide="download" class="w-5 h-5 group-active:scale-90 transition-transform"></i>
+              <span>ดาวน์โหลด / บันทึกรูป</span>
             </button>
-            <button onclick="copyCaption()" class="flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 px-4 rounded-xl shadow-md transition">
-              <i data-lucide="copy" class="w-5 h-5"></i>
+            <button onclick="copyCaption()" class="flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 px-4 rounded-xl shadow-md transition group">
+              <i data-lucide="copy" class="w-5 h-5 group-active:scale-90 transition-transform"></i>
               คัดลอกแคปชัน FB
             </button>
           </div>
@@ -334,13 +342,12 @@
         <div class="bg-indigo-50/60 border border-indigo-100 rounded-2xl p-4 text-xs text-indigo-950 space-y-2">
           <h4 class="font-bold flex items-center gap-1.5 text-indigo-900">
             <i data-lucide="info" class="w-4 h-4 text-indigo-600"></i>
-            วิธีนำไปใช้งานในทุกๆ เช้า (เวลา 08:00 น.):
+            วิธีบันทึกรูปภาพสำหรับ iPad / iPhone:
           </h4>
           <ol class="list-decimal list-inside space-y-1 text-slate-700 leading-relaxed pl-1">
-            <li>กดปุ่ม <b>"ข้อพระคัมภีร์วันนี้"</b> หรือกดปุ่ม <b>"สุ่มจากทั้ง 66 เล่ม"</b></li>
-            <li>กดปุ่ม <b>"คัดลอกแคปชัน FB"</b> เพื่อก็อปปี้ข้อความเตรียมไว้</li>
-            <li>กดปุ่ม <b>"ดาวน์โหลดรูปภาพ (PNG)"</b> เพื่อเซฟภาพความละเอียดสูง</li>
-            <li>เปิดแอป Facebook วางแคปชัน แนบรูปภาพ แล้วกด <b>โพสต์</b> ได้ทันที!</li>
+            <li>กดปุ่ม <b>"ดาวน์โหลด / บันทึกรูป"</b> สีเขียว</li>
+            <li>จะมีเมนูของเครื่องเด้งขึ้นมา ให้เลือกคำว่า <b>"บันทึกรูปภาพ" (Save Image)</b></li>
+            <li><i>(หรือวิธีลัด)</i> เอานิ้ว <b>แตะค้าง</b> ที่รูปตัวอย่างด้านบน แล้วกดบันทึกลงเครื่องได้เลย!</li>
           </ol>
         </div>
 
@@ -439,7 +446,17 @@
       populateDropdowns();
       setAspectRatio('1:1');
       loadDailyVerse();
+      
+      // Show hint for iPad users on canvas click/touch
+      canvas.addEventListener('mousedown', showIpadHint);
+      canvas.addEventListener('touchstart', showIpadHint);
     });
+    
+    function showIpadHint() {
+        const hint = document.getElementById('ipadHint');
+        hint.classList.remove('opacity-0');
+        setTimeout(() => hint.classList.add('opacity-0'), 2500);
+    }
 
     // Populate Category and Book Dropdowns
     function populateDropdowns() {
@@ -911,15 +928,55 @@
       return lines;
     }
 
-    // Action: Download Canvas as Image File
-    function downloadImage() {
-      const link = document.createElement('a');
+    // 🛠️ Action: Download/Share Image (ปรับปรุงใหม่เพื่อรองรับ iPad & iPhone)
+    async function downloadImage() {
       const ref = document.getElementById('inputVerseRef').value || "verse";
       const cleanRef = ref.replace(/[^a-zA-Z0-9ก-ฮ]/g, '_');
-      link.download = `bible-post-THSV11-${cleanRef}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      showToast("ดาวน์โหลดรูปภาพ PNG เรียบร้อยแล้ว!");
+      const filename = `bible-post-THSV11-${cleanRef}.png`;
+
+      try {
+        // หากเล่นบน iPad / iPhone (Safari) จะใช้ Web Share API เด้งเมนูขึ้นมาให้กด "Save Image" ได้เลย
+        if (navigator.share && navigator.canShare) {
+            canvas.toBlob(async (blob) => {
+                const file = new File([blob], filename, { type: "image/png" });
+                if (navigator.canShare({ files: [file] })) {
+                    try {
+                        await navigator.share({
+                            files: [file],
+                            title: 'Bible Post THSV11'
+                        });
+                        showToast("เปิดเมนูบันทึกรูปภาพเรียบร้อยแล้ว!");
+                    } catch (err) {
+                        // กรณีผู้ใช้กดปิดเมนู share
+                        console.log("Share cancelled", err);
+                    }
+                } else {
+                    triggerFallbackDownload(filename);
+                }
+            }, 'image/png');
+        } else {
+            // ระบบดาวน์โหลดปกติสำหรับ PC / คอมพิวเตอร์
+            triggerFallbackDownload(filename);
+        }
+      } catch (error) {
+         showToast("แนะนำ: ใช้ปลายนิ้วแตะค้างที่รูปภาพ แล้วเลือก 'บันทึกรูปภาพ' ได้เลยครับ");
+      }
+    }
+
+    // ฟังก์ชันดาวน์โหลดสำรองสำหรับ PC
+    function triggerFallbackDownload(filename) {
+        try {
+            const dataUrl = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = dataUrl;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast("ดาวน์โหลดรูปลงเครื่องเรียบร้อยแล้ว!");
+        } catch (e) {
+            showToast("โปรดแตะค้างที่รูปภาพแล้วเลือก 'บันทึกรูปภาพ' แทนครับ");
+        }
     }
 
     // Action: Copy Caption to Clipboard
