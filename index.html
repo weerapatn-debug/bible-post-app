@@ -1,312 +1,1076 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bible Post Generator (THSV11) - สร้างรูปข้อพระคัมภีร์</title>
-    <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Kanit:wght@300;400;600&family=Noto+Serif+Thai:wght@400;600&family=Prompt:wght@300;400;600&family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-color: #4a90e2;
-            --bg-color: #f4f7f6;
-        }
-        body {
-            font-family: 'Kanit', sans-serif;
-            background-color: var(--bg-color);
-            margin: 0;
-            padding: 20px;
-            color: #333;
-        }
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            background: #fff;
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-        @media (max-width: 768px) {
-            .container { grid-template-columns: 1fr; }
-        }
-        .controls { display: flex; flex-direction: column; gap: 15px; }
-        .form-group { display: flex; flex-direction: column; gap: 5px; }
-        label { font-weight: 600; font-size: 0.9em; }
-        input, select, textarea, button {
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            font-family: inherit;
-        }
-        button {
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            cursor: pointer;
-            font-weight: 600;
-            transition: background 0.2s;
-        }
-        button:hover { opacity: 0.9; }
-        .preview-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: #222;
-            padding: 10px;
-            border-radius: 8px;
-        }
-        canvas {
-            max-width: 100%;
-            height: auto;
-            border-radius: 6px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-        }
-        .action-btns { display: flex; gap: 10px; margin-top: 15px; width: 100%; }
-        .action-btns button { flex: 1; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bible Post Generator - สุ่มข้อพระคัมภีร์ THSV11 สร้างโพสต์ Facebook</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Kanit:wght@300;400;500;600&family=Noto+Serif+Thai:wght@400;600&family=Prompt:wght@300;400;500;600&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Prompt', sans-serif;
+    }
+    .font-charm { font-family: 'Charm', cursive; }
+    .font-kanit { font-family: 'Kanit', sans-serif; }
+    .font-prompt { font-family: 'Prompt', sans-serif; }
+    .font-sarabun { font-family: 'Sarabun', sans-serif; }
+    .font-noto { font-family: 'Noto Serif Thai', serif; }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
 </head>
-<body>
+<body class="bg-slate-100 text-slate-800 min-h-screen pb-12">
 
-<div class="container">
-    <div class="controls">
-        <h2>🛠️ ปรับแต่งรูปข้อพระคัมภีร์ (THSV11)</h2>
+  <!-- Header Banner -->
+  <header class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center space-x-3">
+        <div class="bg-amber-500 text-slate-900 p-2 rounded-xl shadow">
+          <i data-lucide="book-open" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight flex items-center gap-2">
+            Bible Post Generator
+            <span class="bg-amber-400 text-slate-900 text-xs px-2 py-0.5 rounded-full font-semibold">THSV11 Edition</span>
+          </h1>
+          <p class="text-xs text-blue-200">สุ่มข้อพระคัมภีร์ฉบับมาตรฐาน 2011 (THSV11) 66 เล่ม + ลิงก์ Bible.com</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="https://www.bible.com/th" target="_blank" rel="noopener font-medium" 
+           class="inline-flex items-center gap-1.5 bg-blue-800/80 hover:bg-blue-700 text-xs px-3 py-1.5 rounded-lg border border-blue-600 transition">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          เข้าสู่ Bible.com
+        </a>
+        <button id="btnDailyVerse" onclick="loadDailyVerse()" 
+                class="inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs px-3 py-1.5 rounded-lg font-semibold shadow transition">
+          <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+          ข้อพระคัมภีร์วันนี้
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- LEFT COLUMN: Controls & Generator (5 Cols) -->
+      <div class="lg:col-span-5 space-y-6">
         
-        <div class="form-group">
-            <button id="randomBtn" style="background:#27ae60;">🎲 สุ่มข้อพระคัมภีร์ใหม่ (ไม่ซ้ำ)</button>
+        <!-- Tab 1: Bible Randomizer & Selection -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+          <div class="flex items-center justify-between border-b pb-3">
+            <h2 class="font-bold text-slate-800 text-base flex items-center gap-2">
+              <i data-lucide="shuffle" class="w-5 h-5 text-indigo-600"></i>
+              สุ่ม / เลือกข้อพระคัมภีร์ (THSV11)
+            </h2>
+            <span class="text-xs bg-indigo-50 text-indigo-700 font-medium px-2.5 py-1 rounded-full">ฉบับ THSV11 (66 เล่ม)</span>
+          </div>
+
+          <!-- Random Option Modes -->
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="randomAll66Books()" class="flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white text-xs font-medium py-2.5 px-3 rounded-xl shadow transition">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              สุ่มจากทั้ง 66 เล่ม
+            </button>
+            <button onclick="randomCategory()" class="flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium py-2.5 px-3 rounded-xl transition border border-slate-200">
+              <i data-lucide="tags" class="w-4 h-4 text-amber-600"></i>
+              สุ่มตามหมวดหมู่
+            </button>
+            <button onclick="filterTestament('OT')" class="flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium py-2 px-3 rounded-xl transition border border-slate-200">
+              <i data-lucide="scroll" class="w-3.5 h-3.5 text-amber-700"></i>
+              พันธสัญญาเดิม (39)
+            </button>
+            <button onclick="filterTestament('NT')" class="flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium py-2 px-3 rounded-xl transition border border-slate-200">
+              <i data-lucide="cross" class="w-3.5 h-3.5 text-indigo-600"></i>
+              พันธสัญญาใหม่ (27)
+            </button>
+          </div>
+
+          <!-- Select Specific Book / Category Selector -->
+          <div class="space-y-3 pt-2">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">เลือกตามหมวดหัวข้อหนุนใจ</label>
+              <select id="categorySelect" onchange="onCategoryChange()" class="w-full text-xs bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-slate-700 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                <option value="">-- เลือกหมวดหมู่ความหมาย --</option>
+                <!-- Categories populated dynamically -->
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">หรือเลือกตามรายเล่มพระคัมภีร์ (66 เล่ม)</label>
+              <select id="bookSelect" onchange="onBookChange()" class="w-full text-xs bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-slate-700 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                <option value="">-- เลือกเล่มพระคัมภีร์ --</option>
+                <!-- Books populated dynamically -->
+              </select>
+            </div>
+          </div>
+
+          <!-- Custom Text / Edit Selected Verse -->
+          <div class="space-y-2 pt-2 border-t">
+            <label class="block text-xs font-semibold text-slate-700">เนื้อหาข้อพระคัมภีร์ THSV11 (แก้ไขจัดบรรทัดได้)</label>
+            <textarea id="inputVerseText" rows="3" oninput="updateCanvas()"
+                      class="w-full text-xs p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                      placeholder="พิมพ์หรือแก้ไขข้อพระคัมภีร์ที่นี่... (กด Enter เพื่อขึ้นบรรทัดใหม่ได้)"></textarea>
+            
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">อ้างอิง (เล่ม บท:ข้อ)</label>
+                <input type="text" id="inputVerseRef" oninput="updateVerseRefLink()"
+                       class="w-full text-xs p-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                       placeholder="เช่น สดุดี 23:1-3">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">ข้อความหนุนใจเพิ่มเติม</label>
+                <input type="text" id="inputEncouragement" oninput="updateCaptionPreview()"
+                       class="w-full text-xs p-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                       placeholder="ขอพระเจ้าอวยพรท่านในวันนี้">
+              </div>
+            </div>
+          </div>
+
+          <!-- Bible.com Link Status -->
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 flex items-center justify-between text-xs text-blue-900">
+            <div class="flex items-center gap-2 overflow-hidden mr-2">
+              <i data-lucide="link" class="w-4 h-4 text-blue-600 flex-shrink-0"></i>
+              <span id="bibleComLinkText" class="truncate font-mono text-[11px] text-blue-700">https://www.bible.com/th/search/bible?query=...</span>
+            </div>
+            <a id="btnOpenBibleCom" href="#" target="_blank" rel="noopener" class="bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1 rounded-md font-medium text-[11px] whitespace-nowrap transition flex items-center gap-1">
+              เปิด <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+
         </div>
 
-        <div class="form-group">
-            <label>ข้อพระคัมภีร์:</label>
-            <textarea id="verseText" rows="4">แต่คนเหล่านั้นที่หวังในพระยาห์เวห์จะได้รับกำลังใหม่ เขาจะบินขึ้นด้วยปีกเหมือนนกอินทรี เขาจะวิ่งและไม่เหน็ดเหนื่อย เขาจะเดินและไม่อ่อนพละกำลัง</textarea>
-        </div>
+        <!-- Tab 2: Design & Formatting Tools -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+          <h2 class="font-bold text-slate-800 text-base flex items-center gap-2 border-b pb-3">
+            <i data-lucide="palette" class="w-5 h-5 text-indigo-600"></i>
+            ตกแต่งรูปภาพ & เลย์เอาต์
+          </h2>
 
-        <div class="form-group">
-            <label>อ้างอิง (เล่ม / บท / ข้อ):</label>
-            <input type="text" id="verseRef" value="อิสยาห์ 40:31 (THSV11)">
-        </div>
+          <!-- Aspect Ratio Selection -->
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1.5">ขนาดรูปภาพ (Aspect Ratio)</label>
+            <div class="grid grid-cols-4 gap-1.5">
+              <button onclick="setAspectRatio('1:1')" id="ratio-1-1" class="ratio-btn border-2 border-indigo-600 bg-indigo-50 text-indigo-700 text-xs py-1.5 rounded-lg font-medium text-center">1:1<br><span class="text-[10px] text-slate-500">จัตุรัส</span></button>
+              <button onclick="setAspectRatio('4:5')" id="ratio-4-5" class="ratio-btn border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs py-1.5 rounded-lg font-medium text-center">4:5<br><span class="text-[10px] text-slate-500">แนวตั้ง Feed</span></button>
+              <button onclick="setAspectRatio('9:16')" id="ratio-9-16" class="ratio-btn border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs py-1.5 rounded-lg font-medium text-center">9:16<br><span class="text-[10px] text-slate-500">Story/Reels</span></button>
+              <button onclick="setAspectRatio('16:9')" id="ratio-16-9" class="ratio-btn border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs py-1.5 rounded-lg font-medium text-center">16:9<br><span class="text-[10px] text-slate-500">แนวนอน</span></button>
+            </div>
+          </div>
 
-        <div class="form-group">
-            <label>ขนาดฟอนต์ (Font Size: 24px - 120px):</label>
-            <input type="range" id="fontSize" min="24" max="120" value="48">
-        </div>
+          <!-- Background Preset Themes -->
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1.5">ภาพพื้นหลัง (Background Theme)</label>
+            <div class="grid grid-cols-4 gap-2 mb-2">
+              <button onclick="setBackgroundTheme('nature')" class="h-12 rounded-lg bg-cover bg-center border-2 border-transparent hover:border-indigo-500 transition shadow-sm relative group overflow-hidden" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=300&q=80')">
+                <span class="absolute inset-0 bg-black/30 flex items-center justify-center text-[11px] text-white font-medium">ทะเล/ฟ้า</span>
+              </button>
+              <button onclick="setBackgroundTheme('mountain')" class="h-12 rounded-lg bg-cover bg-center border-2 border-transparent hover:border-indigo-500 transition shadow-sm relative group overflow-hidden" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=300&q=80')">
+                <span class="absolute inset-0 bg-black/30 flex items-center justify-center text-[11px] text-white font-medium">ภูเขา</span>
+              </button>
+              <button onclick="setBackgroundTheme('forest')" class="h-12 rounded-lg bg-cover bg-center border-2 border-transparent hover:border-indigo-500 transition shadow-sm relative group overflow-hidden" style="background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=300&q=80')">
+                <span class="absolute inset-0 bg-black/30 flex items-center justify-center text-[11px] text-white font-medium">ป่าไม้</span>
+              </button>
+              <button onclick="setBackgroundTheme('cross')" class="h-12 rounded-lg bg-cover bg-center border-2 border-transparent hover:border-indigo-500 transition shadow-sm relative group overflow-hidden" style="background-image: url('https://images.unsplash.com/photo-1519817650390-64a93db51149?w=300&q=80')">
+                <span class="absolute inset-0 bg-black/30 flex items-center justify-center text-[11px] text-white font-medium">แสงสว่าง</span>
+              </button>
+              <button onclick="setBackgroundTheme('gradient1')" class="h-12 rounded-lg bg-gradient-to-br from-purple-900 via-indigo-900 to-slate-900 border-2 border-transparent hover:border-indigo-500 transition shadow-sm flex items-center justify-center text-[11px] text-white font-medium">
+                เกรเดียนต์ 1
+              </button>
+              <button onclick="setBackgroundTheme('gradient2')" class="h-12 rounded-lg bg-gradient-to-br from-amber-700 via-orange-900 to-slate-950 border-2 border-transparent hover:border-indigo-500 transition shadow-sm flex items-center justify-center text-[11px] text-white font-medium">
+                เกรเดียนต์ 2
+              </button>
+              <button onclick="setBackgroundTheme('gradient3')" class="h-12 rounded-lg bg-gradient-to-br from-teal-900 via-emerald-950 to-slate-950 border-2 border-transparent hover:border-indigo-500 transition shadow-sm flex items-center justify-center text-[11px] text-white font-medium">
+                เกรเดียนต์ 3
+              </button>
+              <label class="h-12 rounded-lg border-2 border-dashed border-slate-300 hover:border-indigo-500 bg-slate-50 flex flex-col items-center justify-center text-[10px] text-slate-600 font-medium cursor-pointer transition">
+                <i data-lucide="upload" class="w-3.5 h-3.5 mb-0.5"></i>
+                อัปโหลดรูป
+                <input type="file" id="bgUploader" accept="image/*" class="hidden" onchange="handleBgUpload(event)">
+              </label>
+            </div>
+          </div>
 
-        <div class="form-group">
-            <label>รูปแบบฟอนต์ (Font Family):</label>
-            <select id="fontFamily">
-                <option value="Prompt">Prompt (ทันสมัย/อ่านง่าย)</option>
+          <!-- Adjustments (Overlay & Font Size) -->
+          <div class="grid grid-cols-2 gap-3 mb-2">
+            <div>
+              <div class="flex justify-between text-xs text-slate-600 mb-1">
+                <span>ความมืดภาพ (Overlay)</span>
+                <span id="valOverlay">45%</span>
+              </div>
+              <input type="range" id="sliderOverlay" min="0" max="90" value="45" oninput="updateCanvas()" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-slate-600 mb-1">
+                <span>ขนาดข้อความ</span>
+                <span id="valFontSize">32px</span>
+              </div>
+              <input type="range" id="sliderFontSize" min="18" max="120" value="32" oninput="updateCanvas()" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+            </div>
+          </div>
+
+          <!-- Adjustments (Position & Alignment) -->
+          <div class="grid grid-cols-2 gap-3 mb-2">
+            <div>
+              <div class="flex justify-between text-xs text-slate-600 mb-1">
+                <span>เลื่อนตำแหน่ง (ขึ้น-ลง)</span>
+                <span id="valPos">กลาง</span>
+              </div>
+              <input type="range" id="sliderPos" min="-100" max="100" value="0" oninput="updateCanvas()" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-slate-600 mb-1">
+                <span>การจัดวางอักษร (ซ้าย/กลาง/ขวา)</span>
+                <span></span>
+              </div>
+              <div class="flex border border-slate-300 rounded-lg overflow-hidden bg-slate-50">
+                <button onclick="setTextAlign('left')" id="btnAlignLeft" class="flex-1 py-1 text-center text-slate-600 hover:bg-slate-200 border-r border-slate-300"><i data-lucide="align-left" class="w-4 h-4 mx-auto"></i></button>
+                <button onclick="setTextAlign('center')" id="btnAlignCenter" class="flex-1 py-1 text-center bg-indigo-100 text-indigo-700 font-bold border-r border-slate-300"><i data-lucide="align-center" class="w-4 h-4 mx-auto"></i></button>
+                <button onclick="setTextAlign('right')" id="btnAlignRight" class="flex-1 py-1 text-center text-slate-600 hover:bg-slate-200"><i data-lucide="align-right" class="w-4 h-4 mx-auto"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Font Family & Church Watermark Setting -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">รูปแบบฟอนต์ (Font)</label>
+              <select id="fontSelect" onchange="updateCanvas()" class="w-full text-xs bg-slate-50 border border-slate-300 rounded-lg p-2 text-slate-700 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                <option value="Prompt">Prompt (โมเดิร์น)</option>
                 <option value="Kanit">Kanit (เป็นทางการ)</option>
                 <option value="Sarabun">Sarabun (มาตรฐาน)</option>
-                <option value="Charm">Charm (ลายมือ/อ่อนช้อย)</option>
-                <option value="Noto Serif Thai">Noto Serif Thai (คลาสสิก)</option>
-            </select>
+                <option value="Charm">Charm (ตัวเขียนอ่อนช้อย)</option>
+                <option value="Noto Serif Thai">Noto Serif (วิจิตรคลาสสิก)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">ข้อความลายน้ำ (ด้านบนตรงกลาง)</label>
+              <input type="text" id="inputWatermark" oninput="updateCanvas()" value="คริสตจักรปีติยินดีบำเหน็จณรงค์"
+                     class="w-full text-xs p-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                     placeholder="พิมพ์ลายน้ำที่นี่...">
+            </div>
+          </div>
+
         </div>
 
-        <div class="form-group">
-            <label>อัตราส่วนภาพ (Aspect Ratio):</label>
-            <select id="aspectRatio">
-                <option value="1:1">1:1 (โพสต์จัตุรัส Facebook)</option>
-                <option value="4:5">4:5 (แนวตั้ง Feed)</option>
-                <option value="9:16">9:16 (Story / Reels)</option>
-                <option value="16:9">16:9 (แนวนอน)</option>
-            </select>
-        </div>
+      </div>
 
-        <div class="form-group">
-            <label>ความมืดของพื้นหลัง (Dark Overlay):</label>
-            <input type="range" id="overlayOpacity" min="0" max="0.8" step="0.05" value="0.4">
-        </div>
-
-        <div class="form-group">
-            <label>อัปโหลดภาพพื้นหลังส่วนตัว:</label>
-            <input type="file" id="bgUpload" accept="image/*">
-        </div>
-    </div>
-
-    <div class="preview-container">
-        <canvas id="canvasPreview"></canvas>
-        <div class="action-btns">
-            <button id="copyCaptionBtn" style="background:#8e44ad;">📋 คัดลอกแคปชัน FB</button>
-            <button id="downloadBtn" style="background:#e67e22;">📥 ดาวน์โหลดรูปภาพ</button>
-        </div>
-        <div style="margin-top: 10px; text-align: center;">
-            <a id="bibleLink" href="https://www.bible.com/th/search/bible?query=อิสยาห์%2040:31" target="_blank" style="color: #4a90e2; text-decoration: none; font-size: 0.9em;">📖 เปิดอ่านบทเต็มบน Bible.com (THSV11)</a>
-        </div>
-    </div>
-</div>
-
-<script>
-const canvas = document.getElementById('canvasPreview');
-const ctx = canvas.getContext('2d');
-
-// Element Controls
-const verseText = document.getElementById('verseText');
-const verseRef = document.getElementById('verseRef');
-const fontSize = document.getElementById('fontSize');
-const fontFamily = document.getElementById('fontFamily');
-const aspectRatio = document.getElementById('aspectRatio');
-const overlayOpacity = document.getElementById('overlayOpacity');
-const bgUpload = document.getElementById('bgUpload');
-const bibleLink = document.getElementById('bibleLink');
-
-let currentBgImage = null;
-let lastRandomIndex = -1;
-
-// ฐานข้อมูลข้อพระคัมภีร์ฉบับ THSV11 (หลากหลายเล่ม/หมวดหมู่)
-const sampleVerses = [
-    { text: "แต่คนเหล่านั้นที่หวังในพระยาห์เวห์จะได้รับกำลังใหม่ เขาจะบินขึ้นด้วยปีกเหมือนนกอินทรี เขาจะวิ่งและไม่เหน็ดเหนื่อย เขาจะเดินและไม่อ่อนพละกำลัง", ref: "อิสยาห์ 40:31 (THSV11)", link: "https://www.bible.com/th/search/bible?query=อิสยาห์%2040:31" },
-    { text: "จงวางใจในพระยาห์เวห์ด้วยสุดใจของเจ้า และอย่าพึ่งพาความเข้าใจของตนเอง จงยอมรับรู้พระองค์ในทุกทางของเจ้า และพระองค์จะทรงทำให้วิถีของเจ้าตรง", ref: "สุภาษิต 3:5-6 (THSV11)", link: "https://www.bible.com/th/search/bible?query=สุภาษิต%203:5-6" },
-    { text: "อย่าวิตกกังวลในสิ่งใดๆ เลย แต่จงทูลพระเจ้าให้ทรงทราบทุกสิ่งที่พวกท่านขอ โดยการอธิษฐานและการอ้อนวอน พร้อมกับการขอบพระคุณ", ref: "ฟีลิปปี 4:6 (THSV11)", link: "https://www.bible.com/th/search/bible?query=ฟีลิปปี%204:6" },
-    { text: "ขอพระเจ้าแห่งความหวังทรงโปรดให้พวกท่านบริบูรณ์ด้วยความชื่นชมยินดีและสันติสุขในความเชื่อ เพื่อท่านจะเปี่ยมด้วยความหวังโดยพละกำลังของพระวิญญาณบริสุทธิ์", ref: "โรม 15:13 (THSV11)", link: "https://www.bible.com/th/search/bible?query=โรม%2015:13" },
-    { text: "ความช่วยเหลือของข้าพเจ้ามาจากพระยาห์เวห์ ผู้ทรงสร้างฟ้าสวรรค์และแผ่นดินโลก", ref: "สดุดี 121:2 (THSV11)", link: "https://www.bible.com/th/search/bible?query=สดุดี%20121:2" },
-    { text: "พระเจ้าทรงเป็นที่ลี้ภัยและเป็นกำลังของข้าพระองค์ทั้งหลาย เป็นความช่วยเหลือที่พร้อมเสมอในยามยากลำบาก", ref: "สดุดี 46:1 (THSV11)", link: "https://www.bible.com/th/search/bible?query=สดุดี%2046:1" },
-    { text: "ความรักมั่นคงของพระยาห์เวห์ไม่เคยหยุดยั้ง พระเมตตาของพระองค์ไม่มีสิ้นสุด เป็นของใหม่ทุกๆ เช้า ความซื่อสัตย์ของพระองค์ใหญ่หลวงนัก", ref: "เพลงคร่ำครวญ 3:22-23 (THSV11)", link: "https://www.bible.com/th/search/bible?query=เพลงคร่ำครวญ%203:22-23" },
-    { text: "เพราะว่าพระเจ้าทรงรักโลกจนได้ทรงประทานพระบุตรองค์เดียวของพระองค์ เพื่อทุกคนที่วางใจในพระบุตรนั้นจะไม่พินาศ แต่มีชีวิตนิรันดร์", ref: "ยอห์น 3:16 (THSV11)", link: "https://www.bible.com/th/search/bible?query=ยอห์น%203:16" },
-    { text: "ข้าพเจ้าเผชิญทุกสิ่งได้ โดยพระองค์ผู้ทรงเสริมกำลังข้าพเจ้า", ref: "ฟีลิปปี 4:13 (THSV11)", link: "https://www.bible.com/th/search/bible?query=ฟีลิปปี%204:13" },
-    { text: "พระยาห์เวห์ทรงเป็นผู้เลี้ยงดูข้าพเจ้า ข้าพเจ้าจะไม่ขัดสน", ref: "สดุดี 23:1 (THSV11)", link: "https://www.bible.com/th/search/bible?query=สดุดี%2023:1" },
-    { text: "เราไม่ได้สั่งเจ้าไว้แล้วหรือว่าจงเข้มแข็งและกล้าหาญเถิด อย่าหวาดกลัวหรือท้อแท้เลย เพราะว่าพระยาห์เวห์พระเจ้าของเจ้าสถิตกับเจ้าทุกแห่งหนที่เจ้าไป", ref: "โยชูวา 1:9 (THSV11)", link: "https://www.bible.com/th/search/bible?query=โยชูวา%201:9" },
-    { text: "บรรดาผู้เหน็ดเหนื่อยและแบกภาระหนัก จงมาหาเรา และเราจะให้ท่านทั้งหลายได้พักผ่อน", ref: "มัทธิว 11:28 (THSV11)", link: "https://www.bible.com/th/search/bible?query=มัทธิว%2011:28" }
-];
-
-// ตั้งค่าขนาด Canvas ตามอัตราส่วน
-function getCanvasDimensions(ratio) {
-    switch(ratio) {
-        case '1:1': return { width: 1080, height: 1080 };
-        case '4:5': return { width: 1080, height: 1350 };
-        case '9:16': return { width: 1080, height: 1920 };
-        case '16:9': return { width: 1920, height: 1080 };
-        default: return { width: 1080, height: 1080 };
-    }
-}
-
-// ฟังก์ชันตัดข้อความขึ้นบรรทัดใหม่อัตโนมัติ (Word Wrap รองรับขนาดฟอนต์ใหญ่สูงสุด 120px)
-function wrapText(context, text, maxWidth) {
-    const words = text.split(' ');
-    let lines = [];
-    let currentLine = '';
-
-    for (let i = 0; i < words.length; i++) {
-        let testLine = currentLine + (currentLine ? ' ' : '') + words[i];
-        let metrics = context.measureText(testLine);
+      <!-- RIGHT COLUMN: Preview & Download Actions (7 Cols) -->
+      <div class="lg:col-span-7 space-y-6">
         
-        if (metrics.width > maxWidth && i > 0) {
-            lines.push(currentLine);
-            currentLine = words[i];
-        } else {
-            currentLine = testLine;
-        }
-    }
-    lines.push(currentLine);
-    return lines;
-}
+        <!-- Live Preview Canvas Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+          <div class="flex items-center justify-between border-b pb-3">
+            <h2 class="font-bold text-slate-800 text-base flex items-center gap-2">
+              <i data-lucide="image" class="w-5 h-5 text-indigo-600"></i>
+              ตัวอย่างรูปภาพที่จะนำไปโพสต์ (Live Preview)
+            </h2>
+            <span id="ratioBadge" class="text-xs bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-md font-mono">1080 x 1080 px</span>
+          </div>
 
-// ฟังก์ชันวาด Canvas ทั้งหมด
-function renderCanvas() {
-    const dim = getCanvasDimensions(aspectRatio.value);
-    canvas.width = dim.width;
-    canvas.height = dim.height;
+          <!-- Canvas Preview Container -->
+          <div class="flex justify-center items-center bg-slate-900/5 p-3 rounded-xl min-h-[380px] overflow-hidden relative">
+            <canvas id="postCanvas" class="max-w-full max-h-[500px] rounded-lg shadow-lg border border-slate-200 object-contain transition-all duration-300"></canvas>
+            
+            <!-- Helper text for iPad Users overlaying the canvas preview briefly -->
+            <div id="ipadHint" class="absolute inset-0 pointer-events-none flex items-center justify-center opacity-0 transition-opacity duration-500">
+               <span class="bg-slate-900/80 text-white text-xs px-4 py-2 rounded-full font-medium shadow-lg backdrop-blur-sm">
+                 <i data-lucide="touchpad" class="w-4 h-4 inline-block align-text-bottom mr-1"></i>
+                 แตะค้างที่รูปภาพเพื่อบันทึก
+               </span>
+            </div>
+          </div>
 
-    // 1. วาดภาพพื้นหลัง
-    if (currentBgImage) {
-        ctx.drawImage(currentBgImage, 0, 0, canvas.width, canvas.height);
-    } else {
-        let grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-        grad.addColorStop(0, '#1e3c72');
-        grad.addColorStop(1, '#2a5298');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-    }
+          <!-- Action Buttons Bar -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <button onclick="downloadImage()" class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-3 px-4 rounded-xl shadow-md transition relative overflow-hidden group">
+              <i data-lucide="download" class="w-5 h-5 group-active:scale-90 transition-transform"></i>
+              <span>ดาวน์โหลด / บันทึกรูป</span>
+            </button>
+            <button onclick="copyCaption()" class="flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 px-4 rounded-xl shadow-md transition group">
+              <i data-lucide="copy" class="w-5 h-5 group-active:scale-90 transition-transform"></i>
+              คัดลอกแคปชัน FB
+            </button>
+          </div>
+        </div>
 
-    // 2. วาด Dark Overlay
-    ctx.fillStyle = `rgba(0, 0, 0, ${overlayOpacity.value})`;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+        <!-- Caption Preview Box -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+              <i data-lucide="message-square" class="w-4 h-4 text-blue-600"></i>
+              ข้อความแคปชันสำหรับโพสต์ Facebook
+            </h3>
+            <span class="text-[11px] text-slate-500">รวมแฮชแท็ก THSV11 + ลิงก์ Bible.com</span>
+          </div>
 
-    // 3. วาดข้อความพร้อมระบบ Auto Wrap
-    const fSize = parseInt(fontSize.value);
-    ctx.font = `400 ${fSize}px '${fontFamily.value}', sans-serif`;
-    ctx.fillStyle = '#ffffff';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
+          <div id="captionPreviewText" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700 font-mono whitespace-pre-wrap leading-relaxed select-all">
+            <!-- Dynamic Caption Preview -->
+          </div>
+        </div>
 
-    const maxTextWidth = canvas.width * 0.82; // ขอบเขตความกว้าง 82%
-    const lineHeight = fSize * 1.35; // ระยะห่างบรรทัดปรับตามฟอนต์
+        <!-- Quick How to Use Guide -->
+        <div class="bg-indigo-50/60 border border-indigo-100 rounded-2xl p-4 text-xs text-indigo-950 space-y-2">
+          <h4 class="font-bold flex items-center gap-1.5 text-indigo-900">
+            <i data-lucide="info" class="w-4 h-4 text-indigo-600"></i>
+            วิธีบันทึกรูปภาพสำหรับ iPad / iPhone:
+          </h4>
+          <ol class="list-decimal list-inside space-y-1 text-slate-700 leading-relaxed pl-1">
+            <li>กดปุ่ม <b>"ดาวน์โหลด / บันทึกรูป"</b> สีเขียว</li>
+            <li>จะมีเมนูของเครื่องเด้งขึ้นมา ให้เลือกคำว่า <b>"บันทึกรูปภาพ" (Save Image)</b></li>
+            <li><i>(หรือวิธีลัด)</i> เอานิ้ว <b>แตะค้าง</b> ที่รูปตัวอย่างด้านบน แล้วกดบันทึกลงเครื่องได้เลย!</li>
+          </ol>
+        </div>
 
-    const lines = wrapText(ctx, verseText.value, maxTextWidth);
-    const totalTextHeight = lines.length * lineHeight;
-    
-    // จัดตำแหน่ง Y ให้อยู่กึ่งกลางภาพ
-    let startY = (canvas.height / 2) - (totalTextHeight / 2) + (lineHeight / 2);
+      </div>
 
-    lines.forEach((line, index) => {
-        ctx.fillText(line, canvas.width / 2, startY + (index * lineHeight));
+    </div>
+
+  </main>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 opacity-0 transition-opacity duration-300 pointer-events-none z-50">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMsg">คัดลอกข้อความแคปชันเรียบร้อยแล้ว</span>
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    // Comprehensive Bible Database across 66 Books and Themes (THSV11 Version)
+    // ขยายฐานข้อมูลเพิ่มเป็น ~90 ข้อ เพื่อความหลากหลายในการสุ่ม
+    const BIBLE_DATABASE = [
+      { book: "ปฐมกาล", ref: "ปฐมกาล 1:1", testament: "OT", category: "ชีวิต", text: "ในปฐมกาล พระเจ้าทรงสร้างฟ้าและแผ่นดินโลก" },
+      { book: "ปฐมกาล", ref: "ปฐมกาล 1:27", testament: "OT", category: "ชีวิต", text: "พระเจ้าจึงทรงสร้างมนุษย์ขึ้นตามพระฉายาของพระองค์ ตามพระฉายาของพระเจ้านั้น พระองค์ทรงสร้างมนุษย์ขึ้น และทรงสร้างให้เป็นชายและหญิง" },
+      { book: "อพยพ", ref: "อพยพ 14:14", testament: "OT", category: "ความเข้มแข็ง", text: "พระยาห์เวห์จะทรงสู้รบแทนท่านทั้งหลาย ท่านทั้งหลายจงสงบอยู่เถิด" },
+      { book: "อพยพ", ref: "อพยพ 20:12", testament: "OT", category: "ครอบครัว", text: "จงให้เกียรติบิดามารดาของเจ้า เพื่ออายุของเจ้าจะได้ยืนยาวบนแผ่นดิน ซึ่งพระยาห์เวห์พระเจ้าของเจ้าประทานแก่เจ้า" },
+      { book: "เฉลยธรรมบัญญัติ", ref: "เฉลยธรรมบัญญัติ 6:5", testament: "OT", category: "ความรัก", text: "ท่านจงรักพระยาห์เวห์พระเจ้าของท่านด้วยสุดจิตสุดใจและสุดกำลังของท่าน" },
+      { book: "เฉลยธรรมบัญญัติ", ref: "เฉลยธรรมบัญญัติ 31:6", testament: "OT", category: "ความเข้มแข็ง", text: "จงเข้มแข็งและกล้าหาญเถิด อย่ากลัวหรือครั่นคร้ามเขาเลย เพราะว่าผู้ที่ไปกับท่านคือพระยาห์เวห์พระเจ้าของท่าน" },
+      { book: "โยชูวา", ref: "โยชูวา 1:9", testament: "OT", category: "ความเข้มแข็ง", text: "เราสั่งเจ้าไว้แล้วไม่ใช่หรือว่า จงเข้มแข็งและกล้าหาญเถิด อย่าครั่นคร้ามหรือท้อแท้เลย เพราะว่าพระยาห์เวห์พระเจ้าของเจ้าสถิตกับเจ้าทุกแห่งที่เจ้าไป" },
+      { book: "โยชูวา", ref: "โยชูวา 24:15", testament: "OT", category: "ครอบครัว", text: "แต่ส่วนข้าพเจ้าและครอบครัวของข้าพเจ้า เราจะปรนนิบัติพระยาห์เวห์" },
+      { book: "นางรูธ", ref: "นางรูธ 1:16", testament: "OT", category: "ความรัก", text: "แม่จะไปไหนฉันจะไปด้วย และแม่จะอยู่ไหนฉันก็จะอยู่ที่นั่น ชนชาติของแม่จะเป็นชนชาติของฉัน และพระเจ้าของแม่จะเป็นพระเจ้าของฉัน" },
+      { book: "เนหะมีย์", ref: "เนหะมีย์ 8:10", testament: "OT", category: "ความยินดี", text: "ความชื่นบานของพระยาห์เวห์เป็นกำลังของท่าน" },
+      { book: "สดุดี", ref: "สดุดี 1:1-2", testament: "OT", category: "ชีวิต", text: "บุคคลผู้เป็นสุขคือ ผู้ไม่เดินตามคำแนะนำของคนอธรรม ไม่ยืนอยู่ในทางของคนบาป ไม่นั่งอยู่ในที่นั่งของคนที่ชอบเยาะเย้ย แต่ความปีติยินดีของผู้นั้นอยู่ในธรรมบัญญัติของพระยาห์เวห์" },
+      { book: "สดุดี", ref: "สดุดี 23:1", testament: "OT", category: "การเลี้ยงดู", text: "พระยาห์เวห์ทรงเป็นผู้เลี้ยงดูข้าพเจ้า ข้าพเจ้าจะไม่ขัดสน" },
+      { book: "สดุดี", ref: "สดุดี 27:1", testament: "OT", category: "ความมั่นใจ", text: "พระยาห์เวห์ทรงเป็นความสว่างและความรอดของข้าพเจ้า ข้าพเจ้าจะกลัวผู้ใดเล่า? พระยาห์เวห์ทรงเป็นที่กำบังอันแข็งแกร่งแห่งชีวิตข้าพเจ้า ข้าพเจ้าจะเกรงใครเล่า?" },
+      { book: "สดุดี", ref: "สดุดี 34:8", testament: "OT", category: "ความเชื่อ", text: "ขอเชิญชิมดูแล้วจะเห็นว่าพระยาห์เวห์ประเสริฐ คนที่ลี้ภัยอยู่ในพระองค์ก็เป็นสุข" },
+      { book: "สดุดี", ref: "สดุดี 46:1", testament: "OT", category: "การเยียวยา", text: "พระเจ้าทรงเป็นที่ลี้ภัยและเป็นกำลังของข้าพระองค์ทั้งหลาย เป็นความช่วยเหลือที่พร้อมอยู่ในยามยากลำบาก" },
+      { book: "สดุดี", ref: "สดุดี 91:1-2", testament: "OT", category: "ความปลอดภัย", text: "ผู้ที่อาศัยอยู่ในที่กำบังขององค์ผู้สูงสุด จะอยู่ในร่มเงาของผู้ทรงมหิทธิฤทธิ์ ข้าพเจ้าจะทูลพระยาห์เวห์ว่า \"ที่ลี้ภัยของข้าพระองค์และป้อมปราการของข้าพระองค์ พระเจ้าของข้าพระองค์ ผู้ที่ข้าพระองค์ไว้วางใจ\"" },
+      { book: "สดุดี", ref: "สดุดี 103:8", testament: "OT", category: "ความรัก", text: "พระยาห์เวห์ทรงพระกรุณาและมีพระคุณ ทรงกริ้วช้าและอุดมด้วยความรักมั่นคง" },
+      { book: "สดุดี", ref: "สดุดี 118:24", testament: "OT", category: "ชีวิต", text: "นี่คือวันที่พระยาห์เวห์ทรงสร้าง เราจงเปรมปรีดิ์และยินดีในวันนี้" },
+      { book: "สดุดี", ref: "สดุดี 119:105", testament: "OT", category: "ปัญญา", text: "พระวจนะของพระองค์เป็นตะเกียงแก่เท้าของข้าพระองค์ และเป็นสว่างแก่ทางของข้าพระองค์" },
+      { book: "สดุดี", ref: "สดุดี 121:1-2", testament: "OT", category: "การช่วยเหลือ", text: "ข้าพเจ้าเงยหน้าดูภูเขา ความช่วยเหลือของข้าพเจ้ามาจากไหน? ความช่วยเหลือของข้าพเจ้ามาจากพระยาห์เวห์ ผู้ทรงสร้างฟ้าสวรรค์และแผ่นดินโลก" },
+      { book: "สุภาษิต", ref: "สุภาษิต 3:5-6", testament: "OT", category: "ความเชื่อ", text: "จงวางใจในพระยาห์เวห์ด้วยสุดใจของเจ้า และอย่าพึ่งพาความเข้าใจของตนเอง จงยอมรับรู้พระองค์ในทุกทางของเจ้า และพระองค์จะทรงทำให้วิถีของเจ้าตรง" },
+      { book: "สุภาษิต", ref: "สุภาษิต 4:23", testament: "OT", category: "ปัญญา", text: "จงระแวดระวังใจของเจ้าให้ดี เพราะทุกสิ่งที่เจ้าทำล้วนออกมาจากใจ" },
+      { book: "สุภาษิต", ref: "สุภาษิต 16:3", testament: "OT", category: "การทำงาน", text: "จงมอบงานของเจ้าไว้กับพระยาห์เวห์ แล้วแผนงานของเจ้าจะได้รับการสถาปนา" },
+      { book: "สุภาษิต", ref: "สุภาษิต 17:22", testament: "OT", category: "การเยียวยา", text: "ใจร่าเริงเป็นยาอย่างดี แต่จิตใจที่บอบช้ำทำให้กระดูกแห้ง" },
+      { book: "ปัญญาจารย์", ref: "ปัญญาจารย์ 3:1", testament: "OT", category: "ชีวิต", text: "มีฤดูกาลสำหรับทุกสิ่ง และมีวาระสำหรับเรื่องราวทุกอย่างภายใต้ฟ้าสวรรค์" },
+      { book: "อิสยาห์", ref: "อิสยาห์ 9:6", testament: "OT", category: "ความหวัง", text: "ด้วยมีเด็กคนหนึ่งเกิดมาเพื่อเรา มีบุตรชายคนหนึ่งประทานมาให้เรา และการปกครองจะอยู่บนบ่าของท่าน" },
+      { book: "อิสยาห์", ref: "อิสยาห์ 26:3", testament: "OT", category: "สันติสุข", text: "พระองค์จะทรงรักษาสันติภาพอย่างสมบูรณ์ แก่ผู้ที่แน่วแน่ในพระองค์ เพราะเขาวางใจในพระองค์" },
+      { book: "อิสยาห์", ref: "อิสยาห์ 40:31", testament: "OT", category: "ความเข้มแข็ง", text: "แต่คนเหล่านั้นที่หวังในพระยาห์เวห์จะได้รับกำลังใหม่ เขาจะบินขึ้นด้วยปีกเหมือนนกอินทรี เขาจะวิ่งและไม่เหน็ดเหนื่อย เขาจะเดินและไม่อ่อนพละกำลัง" },
+      { book: "อิสยาห์", ref: "อิสยาห์ 41:10", testament: "OT", category: "ความวิตกกังวล", text: "อย่ากลัวเลย เพราะเราอยู่กับเจ้า อย่าขยาด เพราะเราเป็นพระเจ้าของเจ้า เราจะเสริมกำลังเจ้า เราจะช่วยเจ้า" },
+      { book: "อิสยาห์", ref: "อิสยาห์ 43:1", testament: "OT", category: "ความรัก", text: "อย่ากลัวเลย เพราะเราได้ไถ่เจ้าแล้ว เราได้เรียกชื่อเจ้า เจ้าเป็นของเรา" },
+      { book: "อิสยาห์", ref: "อิสยาห์ 53:5", testament: "OT", category: "การเยียวยา", text: "แต่ท่านถูกแทงเพราะความทรยศของเรา ท่านถูกบดขยี้เพราะความบาปผิดของเรา การตีสอนที่ตกบนท่านนั้นทำให้เรามีสวัสดิภาพ และรอยแผลเฆี่ยนของท่านทำให้เราได้รับการรักษา" },
+      { book: "เยเรมีย์", ref: "เยเรมีย์ 29:11", testament: "OT", category: "อนาคตและความหวัง", text: "เพราะเรารู้แผนงานที่เรามีไว้สำหรับพวกเจ้า เป็นแผนงานเพื่อสวัสดิภาพ ไม่ใช่เพื่อทำลาย เพื่อให้ข้อหวังแก่อนาคตของพวกเจ้า" },
+      { book: "เยเรมีย์", ref: "เยเรมีย์ 33:3", testament: "OT", category: "การอธิษฐาน", text: "จงทูลเรา และเราจะตอบเจ้า และจะบอกสิ่งยิ่งใหญ่และซ่อนเร้นซึ่งเจ้าไม่รู้นั้นแก่เจ้า" },
+      { book: "เพลงคร่ำครวญ", ref: "เพลงคร่ำครวญ 3:22-23", testament: "OT", category: "ความรัก", text: "ความรักมั่นคงของพระยาห์เวห์ไม่เคยหยุดยั้ง พระเมตตาของพระองค์ไม่มีสิ้นสุด เป็นของใหม่ทุกๆ เช้า ความซื่อสัตย์ของพระองค์ใหญ่ยิ่งนัก" },
+      
+      // New Testament (พันธสัญญาใหม่ THSV11)
+      { book: "มัทธิว", ref: "มัทธิว 5:16", testament: "NT", category: "ชีวิต", text: "ทำนองเดียวกัน พวกท่านจงส่องสว่างแก่คนทั้งปวง เพื่อว่าเมื่อเขาทั้งหลายได้เห็นความดีที่ท่านทำ พวกเขาจะได้สรรเสริญพระบิดาของท่านผู้สถิตในสวรรค์" },
+      { book: "มัทธิว", ref: "มัทธิว 6:33", testament: "NT", category: "การแสวงหา", text: "แต่พวกท่านจงแสวงหาแผ่นดินของพระเจ้า และความชอบธรรมของพระองค์ก่อน แล้วพระองค์จะทรงเพิ่มเติมสิ่งทั้งปวงนี้ให้" },
+      { book: "มัทธิว", ref: "มัทธิว 7:7", testament: "NT", category: "การอธิษฐาน", text: "จงขอแล้วจะได้ จงหาแล้วจะพบ จงเคาะแล้วจะเปิดให้แก่พวกท่าน" },
+      { book: "มัทธิว", ref: "มัทธิว 11:28", testament: "NT", category: "การพักสงบ", text: "บรรดาผู้เหน็ดเหนื่อยและแบกภาระหนัก จงมาหาเรา และเราจะให้ท่านทั้งหลายได้พักผ่อน" },
+      { book: "มัทธิว", ref: "มัทธิว 19:26", testament: "NT", category: "ความเชื่อ", text: "พระเยซูทอดพระเนตรดูพวกสาวกแล้วตรัสว่า 'สำหรับมนุษย์สิ่งนี้เป็นไปไม่ได้ แต่สำหรับพระเจ้าทุกสิ่งเป็นไปได้'" },
+      { book: "มัทธิว", ref: "มัทธิว 28:19", testament: "NT", category: "การประกาศ", text: "เพราะฉะนั้น ท่านทั้งหลายจงออกไปและนำชนทุกชาติมาเป็นสาวกของเรา จงบัพติศมาพวกเขาในพระนามของพระบิดา พระบุตร และพระวิญญาณบริสุทธิ์" },
+      { book: "มาระโก", ref: "มาระโก 10:27", testament: "NT", category: "ความเชื่อ", text: "ส่วนมนุษย์ก็ทำไม่ได้ แต่พระเจ้าทำได้ทุกสิ่ง เพราะว่าพระเจ้าทรงทำให้เป็นไปได้ทุกสิ่ง" },
+      { book: "มาระโก", ref: "มาระโก 11:24", testament: "NT", category: "การอธิษฐาน", text: "เพราะเหตุนี้ เราบอกท่านทั้งหลายว่า สิ่งใดที่พวกท่านอธิษฐานและขอ จงเชื่อว่าได้รับ และพวกท่านจะได้รับสิ่งนั้น" },
+      { book: "ลูกา", ref: "ลูกา 1:37", testament: "NT", category: "ความเชื่อ", text: "เพราะว่าไม่มีสิ่งหนึ่งสิ่งใดที่พระเจ้าทรงทำไม่ได้" },
+      { book: "ลูกา", ref: "ลูกา 6:31", testament: "NT", category: "ชีวิต", text: "จงปฏิบัติต่อผู้อื่นอย่างที่พวกท่านต้องการให้เขาปฏิบัติต่อท่าน" },
+      { book: "ยอห์น", ref: "ยอห์น 1:1", testament: "NT", category: "ความเชื่อ", text: "ในปฐมกาลพระวาทะทรงดำรงอยู่ และพระวาทะทรงอยู่กับพระเจ้า และพระวาทะทรงเป็นพระเจ้า" },
+      { book: "ยอห์น", ref: "ยอห์น 3:16", testament: "NT", category: "ความรัก", text: "เพราะว่าพระเจ้าทรงรักโลกจนได้ทรงประทานพระบุตรองค์เดียวของพระองค์ เพื่อทุกคนที่วางใจในพระบุตรนั้นจะไม่พินาศ แต่มีชีวิตนิรันดร์" },
+      { book: "ยอห์น", ref: "ยอห์น 8:12", testament: "NT", category: "ความสว่าง", text: "พระเยซูตรัสกับพวกเขาอีกว่า 'เราเป็นความสว่างของโลก คนที่ตามเรามาจะไม่ต้องเดินในความมืด แต่จะมีความสว่างแห่งชีวิต'" },
+      { book: "ยอห์น", ref: "ยอห์น 10:10", testament: "NT", category: "ชีวิต", text: "ขโมยนั้นย่อมมาเพื่อจะลัก ฆ่า และทำลาย เรามาเพื่อพวกเขาจะได้ชีวิตและจะได้อย่างครบบริบูรณ์" },
+      { book: "ยอห์น", ref: "ยอห์น 14:6", testament: "NT", category: "ความรอด", text: "พระเยซูตรัสกับเขาว่า 'เราเป็นทางนั้น เป็นความจริง และเป็นชีวิต ไม่มีใครมาถึงพระบิดาได้นอกจากจะมาทางเรา'" },
+      { book: "ยอห์น", ref: "ยอห์น 14:27", testament: "NT", category: "สันติสุข", text: "เรามอบสันติสุขไว้กับพวกท่าน สันติสุขของเราที่ให้กับท่านนั้น เราไม่ได้ให้แค่อย่างที่โลกให้ อย่าให้ใจของท่านวิตกและอย่ากลัวเลย" },
+      { book: "ยอห์น", ref: "ยอห์น 15:5", testament: "NT", category: "ชีวิต", text: "เราเป็นเถาองุ่น พวกท่านเป็นแขนง คนที่ติดสนิทอยู่กับเราและเราติดสนิทอยู่กับเขา คนนั้นจะเกิดผลมาก เพราะว่าถ้าแยกจากเราแล้วพวกท่านจะทำสิ่งใดไม่ได้เลย" },
+      { book: "กิจการ", ref: "กิจการ 1:8", testament: "NT", category: "พละกำลัง", text: "แต่พวกท่านจะได้รับพระราชทานฤทธานุภาพ เมื่อพระวิญญาณบริสุทธิ์เสด็จมาเหนือท่าน และท่านทั้งหลายจะเป็นสักขีพยานของเรา... จนถึงสุดปลายแผ่นดินโลก" },
+      { book: "โรมัน", ref: "โรม 3:23", testament: "NT", category: "ความรอด", text: "เพราะว่าทุกคนทำบาป และเสื่อมจากพระสิริของพระเจ้า" },
+      { book: "โรมัน", ref: "โรม 5:8", testament: "NT", category: "ความรัก", text: "แต่พระเจ้าทรงสำแดงความรักของพระองค์แก่เรา คือขณะที่เรายังเป็นคนบาปอยู่นั้น พระคริสต์สิ้นพระชนม์เพื่อเรา" },
+      { book: "โรมัน", ref: "โรม 6:23", testament: "NT", category: "ความรอด", text: "เพราะว่าค่าจ้างของความบาปคือความตาย แต่ของประทานจากพระเจ้าคือชีวิตนิรันดร์ในพระเยซูคริสต์องค์พระผู้เป็นเจ้าของเรา" },
+      { book: "โรมัน", ref: "โรม 8:28", testament: "NT", category: "ความหวัง", text: "เรารู้ว่าพระเจ้าทรงช่วยคนที่รักพระองค์ให้เกิดผลดีในทุกสิ่ง คือคนทั้งหลายที่ได้รับการทรงเรียกตามพระประสงค์ของพระองค์" },
+      { book: "โรมัน", ref: "โรม 10:9", testament: "NT", category: "ความรอด", text: "คือถ้าท่านจะรับด้วยปากของท่านว่า พระเยซูทรงเป็นองค์พระผู้เป็นเจ้า และเชื่อในจิตใจว่า พระเจ้าได้ทรงให้พระองค์เป็นขึ้นมาจากความตาย ท่านจะรอด" },
+      { book: "โรมัน", ref: "โรม 12:2", testament: "NT", category: "ชีวิต", text: "อย่าประพฤติตามอย่างคนในยุคนี้ แต่จงรับการเปลี่ยนแปลงจิตใจ แล้วนิสัยของท่านจึงจะเปลี่ยนใหม่ เพื่อท่านจะได้รับรู้พระประสงค์ของพระเจ้า" },
+      { book: "โรมัน", ref: "โรม 15:13", testament: "NT", category: "ความหวัง", text: "ขอพระเจ้าแห่งความหวังทรงโปรดให้พวกท่านบริบูรณ์ด้วยความชื่นชมยินดีและสันติสุขในความเชื่อ เพื่อท่านจะเปี่ยมด้วยความหวังโดยพละกำลังของพระวิญญาณบริสุทธิ์" },
+      { book: "1 โครินธ์", ref: "1 โครินธ์ 10:13", testament: "NT", category: "การทดลอง", text: "ไม่มีการทดลองใดๆ เกิดขึ้นกับท่าน นอกเหนือจากการทดลองที่มนุษย์เคยพบ พระเจ้าทรงซื่อสัตย์ พระองค์จะไม่ทรงให้พวกท่านต้องถูกทดลองเกินกว่าที่ท่านจะทนได้" },
+      { book: "1 โครินธ์", ref: "1 โครินธ์ 13:13", testament: "NT", category: "ความรัก", text: "และบัดนี้ ทั้งสามสิ่งนี้ยังคงอยู่ คือ ความเชื่อ ความหวัง และความรัก แต่ความรักใหญ่ที่สุดในสิ่งเหล่านี้" },
+      { book: "1 โครินธ์", ref: "1 โครินธ์ 16:14", testament: "NT", category: "ความรัก", text: "จงทำทุกสิ่งด้วยความรัก" },
+      { book: "2 โครินธ์", ref: "2 โครินธ์ 5:17", testament: "NT", category: "ชีวิต", text: "ฉะนั้นถ้าใครอยู่ในพระคริสต์ เขาก็เป็นคนที่ถูกสร้างใหม่แล้ว สิ่งสารพัดที่เก่าๆ ก็ล่วงไป นี่แน่ะกลายเป็นสิ่งใหม่ทั้งนั้น" },
+      { book: "2 โครินธ์", ref: "2 โครินธ์ 12:9", testament: "NT", category: "พระคุณ", text: "แต่พระองค์ตรัสกับข้าพเจ้าว่า 'มีพระคุณของเราก็เพียงพอกับเจ้าแล้ว เพราะว่าความอ่อนแอมีที่ไหน ฤทธานุภาพของเราก็ปรากฏเต็มที่ที่นั่น'" },
+      { book: "กาลาเทีย", ref: "กาลาเทีย 2:20", testament: "NT", category: "ชีวิต", text: "ข้าพเจ้าถูกตรึงร่วมกับพระคริสต์แล้ว ข้าพเจ้าเองไม่มีชีวิตอยู่ต่อไป แต่พระคริสต์ต่างหากที่ทรงมีชีวิตอยู่ในข้าพเจ้า" },
+      { book: "กาลาเทีย", ref: "กาลาเทีย 5:22-23", testament: "NT", category: "ผลของพระวิญญาณ", text: "ส่วนผลของพระวิญญาณนั้นคือ ความรัก ความยินดี สันติสุข ความอดทน ความปรานี ความดี ความซื่อสัตย์ ความสุภาพอ่อนน้อม การรู้จักบังคับตน" },
+      { book: "กาลาเทีย", ref: "กาลาเทีย 6:9", testament: "NT", category: "ความเข้มแข็ง", text: "อย่าให้เราเมื่อยล้าในการทำดี เพราะว่าถ้าเราไม่ท้อใจแล้ว เราก็จะเก็บเกี่ยวในเวลาอันสมควร" },
+      { book: "เอเฟซุส", ref: "เอเฟซุส 2:8", testament: "NT", category: "พระคุณ", text: "เพราะว่าท่านทั้งหลายได้รับความรอดโดยพระคุณผ่านทางความเชื่อ และความรอดนี้ไม่ได้มาจากตัวท่านเอง แต่เป็นของประทานจากพระเจ้า" },
+      { book: "เอเฟซุส", ref: "เอเฟซุส 4:32", testament: "NT", category: "ความรัก", text: "จงเมตตาต่อกัน มีใจปรานีต่อกัน และให้อภัยกัน เหมือนอย่างที่พระเจ้าทรงให้อภัยพวกท่านในพระคริสต์" },
+      { book: "เอเฟซุส", ref: "เอเฟซุส 6:11", testament: "NT", category: "ความเชื่อ", text: "จงสวมยุทธภัณฑ์ทั้งชุดของพระเจ้า เพื่อจะสามารถต่อต้านอุบายของมารได้" },
+      { book: "ฟีลิปปี", ref: "ฟีลิปปี 4:6-7", testament: "NT", category: "ความวิตกกังวล", text: "อย่าวิตกกังวลในสิ่งใดๆ เลย แต่จงทูลพระเจ้าให้ทรงทราบทุกสิ่งที่พวกท่านขอ โดยการอธิษฐานและการอ้อนวอน พร้อมกับการขอบพระคุณ แล้วสันติสุขของพระเจ้า... จะคุ้มครองจิตใจและความคิดของท่านไว้" },
+      { book: "ฟีลิปปี", ref: "ฟีลิปปี 4:13", testament: "NT", category: "ความเข้มแข็ง", text: "ข้าพเจ้าเผชิญได้ทุกอย่างโดยพระองค์ผู้ทรงเสริมกำลังข้าพเจ้า" },
+      { book: "โกโลสี", ref: "โกโลสี 3:15", testament: "NT", category: "สันติสุข", text: "และจงให้สันติสุขของพระคริสต์นำทางจิตใจของท่าน ทั้งนี้เพราะท่านถูกเรียกให้อยู่ในกายเดียวเพื่อสันติสุขนี้ และจงมีใจขอบพระคุณ" },
+      { book: "โกโลสี", ref: "โกโลสี 3:23", testament: "NT", category: "การทำงาน", text: "ไม่ว่าท่านจะทำสิ่งใด จงทำด้วยความตั้งใจเหมือนทำถวายองค์พระผู้เป็นเจ้า ไม่ใช่เหมือนทำต่อมนุษย์" },
+      { book: "1 เธสะโลนิเก", ref: "1 เธสะโลนิเก 5:16-18", testament: "NT", category: "การขอบพระคุณ", text: "จงชื่นชมยินดีอยู่เสมอ จงอธิษฐานอย่างสม่ำเสมอ จงขอบพระคุณในทุกกรณี เพราะนี่แหละเป็นพระประสงค์ของพระเจ้าสำหรับพวกท่านในพระเยซูคริสต์" },
+      { book: "1 ทิโมธี", ref: "1 ทิโมธี 4:12", testament: "NT", category: "ชีวิต", text: "อย่าให้ใครดูหมิ่นความداثหนุ่มแน่นของท่าน แต่จงเป็นแบบอย่างแก่บรรดาผู้เชื่อ ในด้านคำพูด การประพฤติ ความรัก ความเชื่อ และความบริสุทธิ์" },
+      { book: "2 ทิโมธี", ref: "2 ทิโมธี 1:7", testament: "NT", category: "ความกล้าหาญ", text: "เพราะว่าพระเจ้าไม่ได้ประทานจิตที่หวาดกลัวแก่เรา แต่ประทานจิตที่กอปรด้วยฤทธิ์ ความรัก และการบังคับตนเอง" },
+      { book: "2 ทิโมธี", ref: "2 ทิโมธี 3:16", testament: "NT", category: "พระวจนะ", text: "พระคัมภีร์ทุกตอนได้รับการดลใจจากพระเจ้า และเป็นประโยชน์ในการสอน การตักเตือนว่ากล่าว การแก้ไขสิ่งผิด และการอบรมในความชอบธรรม" },
+      { book: "ฮีบรู", ref: "ฮีบรู 4:12", testament: "NT", category: "พระวจนะ", text: "เพราะว่าพระวจนะของพระเจ้านั้นมีชีวิตและทรงพลานุภาพอยู่เสมอ แหลมคมยิ่งกว่าดาบสองคมใดๆ แทงทะลุเข้าไปถึงจุดที่แบ่งจิตและวิญญาณ..." },
+      { book: "ฮีบรู", ref: "ฮีบรู 11:1", testament: "NT", category: "ความเชื่อ", text: "ความเชื่อคือความมั่นใจในสิ่งที่เราหวังไว้ เป็นความแน่ใจในสิ่งที่มองไม่เห็น" },
+      { book: "ยากอบ", ref: "ยากอบ 1:5", testament: "NT", category: "ปัญญา", text: "ถ้าใครในพวกท่านขาดปัญญา ให้คนนั้นทูลขอจากพระเจ้าผู้ประทานให้กับทุกคนด้วยพระกรุณาและไม่ได้ทรงต่อว่า แล้วเขาก็จะได้รับ" },
+      { book: "ยากอบ", ref: "ยากอบ 4:8", testament: "NT", category: "ความเชื่อ", text: "จงเข้าใกล้พระเจ้า แล้วพระองค์จะเสด็จมาใกล้พวกท่าน" },
+      { book: "1 เปโตร", ref: "1 เปโตร 2:9", testament: "NT", category: "ชีวิต", text: "แต่พวกท่านเป็นเผ่าพันธุ์ที่ทรงเลือกสรร เป็นพวกปุโรหิตหลวง เป็นชนชาติบริสุทธิ์ เป็นประชากรของพระเจ้า เพื่อพวกท่านจะประกาศพระเกียรติคุณของพระองค์..." },
+      { book: "1 เปโตร", ref: "1 เปโตร 5:7", testament: "NT", category: "ความวิตกกังวล", text: "จงละความวิตกกังวลของท่านไว้กับพระองค์ เพราะว่าพระองค์ทรงห่วงใยท่านทั้งหลาย" },
+      { book: "1 ยอห์น", ref: "1 ยอห์น 1:9", testament: "NT", category: "การอภัย", text: "ถ้าเราสารภาพบาปของเรา พระองค์ทรงซื่อสัตย์และเที่ยงธรรม ก็จะทรงโปรดยกบาปของเรา และจะทรงชำระเราให้พ้นจากการอธรรมทั้งสิ้น" },
+      { book: "1 ยอห์น", ref: "1 ยอห์น 4:18", testament: "NT", category: "ความรัก", text: "ในความรักไม่มีความกลัว แต่ความรักที่สมบูรณ์นั้นก็ขับไล่ความกลัวออกไปเสีย" },
+      { book: "1 ยอห์น", ref: "1 ยอห์น 4:19", testament: "NT", category: "ความรัก", text: "เรารัก ก็เพราะพระองค์ทรงรักเราก่อน" },
+      { book: "1 ยอห์น", ref: "1 ยอห์น 5:14", testament: "NT", category: "การอธิษฐาน", text: "นี่เป็นความมั่นใจที่เรามีต่อพระองค์ คือถ้าเราทูลขอสิ่งใดที่เป็นพระประสงค์ของพระองค์ พระองค์ก็ทรงฟังเรา" },
+      { book: "วิวรณ์", ref: "วิวรณ์ 3:20", testament: "NT", category: "ความเชื่อ", text: "นี่แน่ะ เรายืนเคาะอยู่ที่ประตู ถ้าใครได้ยินเสียงของเราและเปิดประตู เราจะเข้าไปหาเขาและจะรับประทานอาหารร่วมกับเขา และเขาจะรับประทานอาหารร่วมกับเรา" },
+      { book: "วิวรณ์", ref: "วิวรณ์ 21:4", testament: "NT", category: "การเยียวยา", text: "พระเจ้าจะทรงเช็ดน้ำตาการร้องไห้ทุกๆ หยดจากตาของเขา ความตายจะไม่มีอีกต่อไป ความเศร้าโศก การร้องไห้ และการเจ็บปวดจะไม่มีอีกต่อไป" }
+    ];
+
+    // List of All 66 Books
+    const ALL_BOOKS = [
+      "ปฐมกาล", "อพยพ", "เลวีติโก", "ตัวเลข", "เฉลยธรรมบัญญัติ", "โยชูวา", "ผู้วินิจฉัย", "นางรูธ", "1 ซามูเอล", "2 ซามูเอล", "1 พงศ์กษัตริย์", "2 พงศ์กษัตริย์", "1 พงศาวดาร", "2 พงศาวดาร", "เอสรา", "เนหะมีย์", "เอสเธอร์", "โยบ", "สดุดี", "สุภาษิต", "ปัญญาจารย์", "เพลงซาโลมอน", "อิสยาห์", "เยเรมีย์", "เพลงคร่ำครวญ", "เอเสเคียล", "ดาเนียล", "โฮเชยา", "โยเอล", "อาโมส", "โอบาดียาห์", "โยนาห์", "มีคาห์", "นาฮูม", "ฮาบากุก", "เศฟันยาห์", "ฮักกัย", "เศคาริยาห์", "มาลาคี",
+      "มัทธิว", "มาระโก", "ลูกา", "ยอห์น", "กิจการ", "โรมัน", "1 โครินธ์", "2 โครินธ์", "กาลาเทีย", "เอเฟซุส", "ฟีลิปปี", "โกโลสี", "1 เธสะโลนิเก", "2 เธสะโลนิเก", "1 ทิโมธี", "2 ทิโมธี", "ทิตัส", "ฟีเลโมน", "ฮีบรู", "ยากอบ", "1 เปโตร", "2 เปโตร", "1 ยอห์น", "2 ยอห์น", "3 ยอห์น", "ยูดา", "วิวรณ์"
+    ];
+
+    // Background Image URLs
+    const BG_THEMES = {
+      nature: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80",
+      mountain: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80",
+      forest: "https://images.unsplash.com/photo-1448375240586-882707db888b?w=1200&q=80",
+      cross: "https://images.unsplash.com/photo-1519817650390-64a93db51149?w=1200&q=80",
+      gradient1: "gradient:from-purple-900 via-indigo-900 to-slate-900",
+      gradient2: "gradient:from-amber-700 via-orange-900 to-slate-950",
+      gradient3: "gradient:from-teal-900 via-emerald-950 to-slate-950"
+    };
+
+    // State Variables
+    let currentVerse = BIBLE_DATABASE[0];
+    let currentAspect = '1:1';
+    let currentBgType = 'image';
+    let currentBgSrc = BG_THEMES.nature;
+    let loadedBgImage = null;
+    let textAlign = 'center';
+
+    // Canvas Element
+    const canvas = document.getElementById('postCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      populateDropdowns();
+      setAspectRatio('1:1');
+      loadDailyVerse();
+      
+      // Show hint for iPad users on canvas click/touch
+      canvas.addEventListener('mousedown', showIpadHint);
+      canvas.addEventListener('touchstart', showIpadHint);
     });
+    
+    function showIpadHint() {
+        const hint = document.getElementById('ipadHint');
+        hint.classList.remove('opacity-0');
+        setTimeout(() => hint.classList.add('opacity-0'), 2500);
+    }
 
-    // 4. วาดอ้างอิง THSV11
-    const refFontSize = Math.max(22, Math.floor(fSize * 0.55));
-    ctx.font = `600 ${refFontSize}px '${fontFamily.value}', sans-serif`;
-    ctx.fillStyle = '#f1c40f'; // สีทอง
-    ctx.fillText(`- ${verseRef.value} -`, canvas.width / 2, startY + (lines.length * lineHeight) + 25);
-}
+    // Populate Category and Book Dropdowns
+    function populateDropdowns() {
+      const catSelect = document.getElementById('categorySelect');
+      const bookSelect = document.getElementById('bookSelect');
 
-// Event Listeners
-[verseText, verseRef, fontSize, fontFamily, aspectRatio, overlayOpacity].forEach(input => {
-    input.addEventListener('input', renderCanvas);
-});
+      // Unique Categories
+      const categories = [...new Set(BIBLE_DATABASE.map(item => item.category))];
+      categories.forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = `หมวด: ${cat}`;
+        catSelect.appendChild(opt);
+      });
 
-// อัปโหลดรูปภาพ
-bgUpload.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (file) {
+      // All 66 Books
+      ALL_BOOKS.forEach(book => {
+        const opt = document.createElement('option');
+        opt.value = book;
+        opt.textContent = book;
+        bookSelect.appendChild(opt);
+      });
+    }
+
+    // Set Selected Verse into Form
+    function selectVerse(verseObj) {
+      currentVerse = verseObj;
+      document.getElementById('inputVerseText').value = verseObj.text;
+      document.getElementById('inputVerseRef').value = verseObj.ref;
+      if (!document.getElementById('inputEncouragement').value) {
+        document.getElementById('inputEncouragement').value = "ขอพระเจ้าทรงอวยพรและหนุนใจท่านในวันนี้";
+      }
+      updateVerseRefLink();
+      updateCanvas();
+      updateCaptionPreview();
+    }
+
+    // Daily Verse Logic
+    function loadDailyVerse() {
+      const today = new Date();
+      // คำนวณหาวันที่ปัจจุบันในปี เพื่อใช้ล็อกข้อความให้เป็น 1 ข้อต่อ 1 วัน
+      const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 1000 / 60 / 60 / 24);
+      const verseIndex = dayOfYear % BIBLE_DATABASE.length;
+      selectVerse(BIBLE_DATABASE[verseIndex]);
+      showToast("โหลดข้อพระคัมภีร์ประจำวันนี้แล้ว!");
+    }
+
+    // Random Pick from All 66 Books
+    function randomAll66Books() {
+      // สุ่มแท้ด้วย Math.random() จากฐานข้อมูลที่ใหญ่ขึ้น
+      const randomIndex = Math.floor(Math.random() * BIBLE_DATABASE.length);
+      selectVerse(BIBLE_DATABASE[randomIndex]);
+      showToast(`สุ่มได้: ${BIBLE_DATABASE[randomIndex].ref} (THSV11)`);
+    }
+
+    // Random Pick by Category
+    function randomCategory() {
+      const catSelect = document.getElementById('categorySelect');
+      const cats = Array.from(catSelect.options).map(o => o.value).filter(v => v);
+      const randomCat = cats[Math.floor(Math.random() * cats.length)];
+      catSelect.value = randomCat;
+      onCategoryChange();
+    }
+
+    // Filter by Old/New Testament
+    function filterTestament(testament) {
+      const filtered = BIBLE_DATABASE.filter(v => v.testament === testament);
+      if (filtered.length > 0) {
+        const randomIndex = Math.floor(Math.random() * filtered.length);
+        selectVerse(filtered[randomIndex]);
+        showToast(`สุ่ม${testament === 'OT' ? 'พันธสัญญาเดิม' : 'พันธสัญญาใหม่'}: ${filtered[randomIndex].ref} (THSV11)`);
+      }
+    }
+
+    // On Category Dropdown Change
+    function onCategoryChange() {
+      const cat = document.getElementById('categorySelect').value;
+      if (!cat) return;
+      const filtered = BIBLE_DATABASE.filter(v => v.category === cat);
+      if (filtered.length > 0) {
+        const randomIndex = Math.floor(Math.random() * filtered.length);
+        selectVerse(filtered[randomIndex]);
+      }
+    }
+
+    // On Book Dropdown Change
+    function onBookChange() {
+      const book = document.getElementById('bookSelect').value;
+      if (!book) return;
+      const filtered = BIBLE_DATABASE.filter(v => v.book === book);
+      if (filtered.length > 0) {
+        selectVerse(filtered[0]);
+      } else {
+        // Fallback for books without preset quotes in local array
+        const customRef = `${book} 1:1`;
+        const link = `https://www.bible.com/th/search/bible?query=${encodeURIComponent(customRef + ' THSV11')}`;
+        selectVerse({
+          book: book,
+          ref: customRef,
+          testament: "OT",
+          category: "ทั่วไป",
+          text: `ข้อพระคัมภีร์จากหนังสือ ${book} (คลิกลิงก์ Bible.com ด้านล่างเพื่ออ่านบทเต็ม THSV11)`,
+          link: link
+        });
+      }
+    }
+
+    // Update Bible.com Link URL targeting THSV11
+    function updateVerseRefLink() {
+      const ref = document.getElementById('inputVerseRef').value || "พระคัมภีร์";
+      const cleanRef = ref.trim();
+      const query = encodeURIComponent(`${cleanRef} THSV11`);
+      const link = `https://www.bible.com/th/search/bible?query=${query}`;
+      
+      document.getElementById('bibleComLinkText').textContent = link;
+      document.getElementById('btnOpenBibleCom').href = link;
+      updateCaptionPreview();
+    }
+
+    // Update Caption Preview Text with THSV11 Tags & Citations
+    function updateCaptionPreview() {
+      const verseText = document.getElementById('inputVerseText').value;
+      const ref = document.getElementById('inputVerseRef').value;
+      const note = document.getElementById('inputEncouragement').value;
+      const link = document.getElementById('bibleComLinkText').textContent;
+
+      const formattedRef = ref.includes('THSV11') ? ref : `${ref} (THSV11)`;
+
+      const caption = `📖 ข้อพระคัมภีร์ประจำวัน (THSV11)\n\n"${verseText}"\n— ${formattedRef}\n\n💡 ${note}\n\n📌 อ่านเพิ่มเติมบทเต็มบน Bible.com (ฉบับ THSV11):\n${link}\n\n#ข้อพระคัมภีร์ประจำวัน #ฉบับมาตรฐาน2011 #THSV11 #ข้อคิดหนุนใจ #BibleVerse #YouVersion #พระเจ้าทรงรักคุณ`;
+      document.getElementById('captionPreviewText').textContent = caption;
+    }
+
+    // Set Canvas Aspect Ratio
+    function setAspectRatio(ratio) {
+      currentAspect = ratio;
+      document.querySelectorAll('.ratio-btn').forEach(btn => {
+        btn.classList.remove('border-indigo-600', 'bg-indigo-50', 'text-indigo-700');
+        btn.classList.add('border-slate-200', 'text-slate-700');
+      });
+
+      const activeBtn = document.getElementById(`ratio-${ratio.replace(':', '-')}`);
+      if (activeBtn) {
+        activeBtn.classList.add('border-indigo-600', 'bg-indigo-50', 'text-indigo-700');
+      }
+
+      let width = 1080;
+      let height = 1080;
+
+      if (ratio === '4:5') { height = 1350; }
+      else if (ratio === '9:16') { height = 1920; }
+      else if (ratio === '16:9') { height = 607; }
+
+      canvas.width = width;
+      canvas.height = height;
+      document.getElementById('ratioBadge').textContent = `${width} x ${height} px`;
+
+      updateCanvas();
+    }
+
+    // Set Background Theme
+    function setBackgroundTheme(themeKey) {
+      const themeVal = BG_THEMES[themeKey];
+      if (themeVal.startsWith('gradient:')) {
+        currentBgType = 'gradient';
+        currentBgSrc = themeKey;
+        loadedBgImage = null;
+        updateCanvas();
+      } else {
+        currentBgType = 'image';
+        currentBgSrc = themeVal;
+        loadBgImage(themeVal);
+      }
+    }
+
+    // Load Background Image
+    function loadBgImage(url) {
+      const img = new Image();
+      img.crossOrigin = "Anonymous";
+      img.src = url;
+      img.onload = () => {
+        loadedBgImage = img;
+        updateCanvas();
+      };
+      img.onerror = () => {
+        currentBgType = 'gradient';
+        currentBgSrc = 'gradient1';
+        updateCanvas();
+      };
+    }
+
+    // Handle Custom Uploaded Background Image
+    function handleBgUpload(event) {
+      const file = event.target.files[0];
+      if (file) {
         const reader = new FileReader();
-        reader.onload = (event) => {
-            const img = new Image();
-            img.onload = () => {
-                currentBgImage = img;
-                renderCanvas();
-            };
-            img.src = event.target.result;
+        reader.onload = (e) => {
+          const img = new Image();
+          img.src = e.target.result;
+          img.onload = () => {
+            currentBgType = 'image';
+            loadedBgImage = img;
+            updateCanvas();
+          };
         };
         reader.readAsDataURL(file);
+      }
     }
-});
 
-// ปุ่มสุ่มข้อพระคัมภีร์ (ป้องกันการสุ่มได้ข้อเดิมซ้ำติดกัน)
-document.getElementById('randomBtn').addEventListener('click', () => {
-    let randomIndex;
-    do {
-        randomIndex = Math.floor(Math.random() * sampleVerses.length);
-    } while (randomIndex === lastRandomIndex && sampleVerses.length > 1);
-    
-    lastRandomIndex = randomIndex;
-    const random = sampleVerses[randomIndex];
-    
-    verseText.value = random.text;
-    verseRef.value = random.ref;
-    bibleLink.href = random.link;
-    renderCanvas();
-});
+    // Set Text Alignment
+    function setTextAlign(align) {
+      textAlign = align;
+      ['Left', 'Center', 'Right'].forEach(a => {
+        const btn = document.getElementById(`btnAlign${a}`);
+        if (a.toLowerCase() === align) {
+          btn.className = "flex-1 py-1 text-center bg-indigo-100 text-indigo-700 font-bold border-r border-slate-300";
+        } else {
+          btn.className = "flex-1 py-1 text-center text-slate-600 hover:bg-slate-200 border-r border-slate-300";
+        }
+      });
+      updateCanvas();
+    }
 
-// คัดลอกแคปชัน FB
-document.getElementById('copyCaptionBtn').addEventListener('click', () => {
-    const caption = `✨ ข้อพระคัมภีร์หนุนใจประจำวัน ✨\n\n"${verseText.value}"\n— ${verseRef.value}\n\n📖 อ่านเพิ่มเติมบน Bible.com: ${bibleLink.href}\n\n#ข้อพระคัมภีร์ประจำวัน #THSV11 #ฉบับมาตรฐาน2011 #คำหนุนใจ #พระคัมภีร์ไบเบิล #คริสเตียน #VerseOfTheDay`;
-    navigator.clipboard.writeText(caption).then(() => {
-        alert('คัดลอกแคปชันเรียบร้อยแล้ว! นำไปวางโพสต์ลง Facebook ได้ทันทีครับ');
-    });
-});
+    // Main Canvas Render Engine (Absolute Alignment Fix)
+    function updateCanvas() {
+      const w = canvas.width;
+      const h = canvas.height;
 
-// ดาวน์โหลดรูปภาพ
-document.getElementById('downloadBtn').addEventListener('click', () => {
-    const link = document.createElement('a');
-    link.download = `bible-verse-thsv11-${Date.now()}.png`;
-    link.href = canvas.toDataURL('image/png');
-    link.click();
-});
+      // 1. Draw Background
+      if (currentBgType === 'image' && loadedBgImage) {
+        // Cover fill crop
+        const imgRatio = loadedBgImage.width / loadedBgImage.height;
+        const canvasRatio = w / h;
+        let renderW, renderH, offsetX, offsetY;
 
-// Render ครั้งแรก
-window.onload = renderCanvas;
-</script>
+        if (imgRatio > canvasRatio) {
+          renderH = h;
+          renderW = h * imgRatio;
+          offsetX = (w - renderW) / 2;
+          offsetY = 0;
+        } else {
+          renderW = w;
+          renderH = w / imgRatio;
+          offsetX = 0;
+          offsetY = (h - renderH) / 2;
+        }
+        ctx.drawImage(loadedBgImage, offsetX, offsetY, renderW, renderH);
+      } else {
+        // Fallback Gradients
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        if (currentBgSrc === 'gradient2') {
+          grad.addColorStop(0, '#78350f');
+          grad.addColorStop(0.5, '#451a03');
+          grad.addColorStop(1, '#020617');
+        } else if (currentBgSrc === 'gradient3') {
+          grad.addColorStop(0, '#134e4a');
+          grad.addColorStop(0.5, '#064e3b');
+          grad.addColorStop(1, '#020617');
+        } else {
+          grad.addColorStop(0, '#312e81');
+          grad.addColorStop(0.5, '#1e1b4b');
+          grad.addColorStop(1, '#020617');
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+      }
 
+      // 2. Draw Dark Overlay Sliders
+      const overlayVal = document.getElementById('sliderOverlay').value;
+      document.getElementById('valOverlay').textContent = `${overlayVal}%`;
+      ctx.fillStyle = `rgba(0, 0, 0, ${overlayVal / 100})`;
+      ctx.fillRect(0, 0, w, h);
+
+      // Decorative Cross Accent (Background subtle line)
+      ctx.save();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.15)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(w / 2, 60);
+      ctx.lineTo(w / 2, 110);
+      ctx.moveTo(w / 2 - 20, 75);
+      ctx.lineTo(w / 2 + 20, 75);
+      ctx.stroke();
+      ctx.restore();
+
+      // 3. Typography Settings
+      const fontFamily = document.getElementById('fontSelect').value;
+      const fontSizePx = parseInt(document.getElementById('sliderFontSize').value);
+      document.getElementById('valFontSize').textContent = `${fontSizePx}px`;
+
+      // Position Slider Settings
+      const posOffsetPercent = parseInt(document.getElementById('sliderPos').value);
+      const posText = posOffsetPercent > 0 ? `ลง ${posOffsetPercent}` : (posOffsetPercent < 0 ? `ขึ้น ${Math.abs(posOffsetPercent)}` : 'กลาง');
+      document.getElementById('valPos').textContent = posText;
+
+      const verseText = document.getElementById('inputVerseText').value || "";
+      const verseRef = document.getElementById('inputVerseRef').value || "";
+
+      // Scale Font Size according to canvas resolution base (1080)
+      const fontScale = w / 1080;
+      const actualFontSize = Math.round(fontSizePx * fontScale);
+      const lineHeight = actualFontSize * 1.5;
+
+      // จัดขอบซ้าย-ขวา ให้สมดุลเสมอ (Padding 10% ของแต่ละฝั่ง)
+      const paddingX = w * 0.1;
+      const maxTextWidth = w - (paddingX * 2);
+
+      // -------------------------------------------------------------
+      // 🛠️ ABSOLUTE ALIGNMENT FIX: 
+      // บังคับเคลียร์ค่าการจัดวางของ Canvas ให้เป็น 'left' เสมอ 
+      // แล้วเราจะคำนวณแกน X ด้วยสมการคณิตศาสตร์เอง เพื่อแก้ปัญหา Canvas บัค
+      // -------------------------------------------------------------
+      ctx.textAlign = 'left'; 
+
+      // ---- 4. Draw Church Watermark (Top Center) ----
+      const watermarkText = document.getElementById('inputWatermark') ? document.getElementById('inputWatermark').value : 'คริสตจักรปีติยินดีบำเหน็จณรงค์';
+      if (watermarkText.trim() !== "") {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)'; // Semi-transparent white
+        ctx.font = `500 ${Math.round(24 * fontScale)}px '${fontFamily}', sans-serif`;
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
+        ctx.shadowBlur = 8 * fontScale;
+        ctx.shadowOffsetX = 1 * fontScale;
+        ctx.shadowOffsetY = 1 * fontScale;
+        
+        // คำนวณแกน X ให้ตรงกลางพอดีเป๊ะ
+        const wmWidth = ctx.measureText(watermarkText).width;
+        ctx.fillText(watermarkText, (w / 2) - (wmWidth / 2), 65 * fontScale);
+      }
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
+      ctx.shadowBlur = 12 * fontScale;
+      ctx.shadowOffsetX = 2 * fontScale;
+      ctx.shadowOffsetY = 2 * fontScale;
+
+      // คำนวณการแบ่งบรรทัด (รองรับการเคาะ Enter \n และตัดช่องว่างซ่อนเร้นทิ้ง)
+      ctx.font = `500 ${actualFontSize}px '${fontFamily}', sans-serif`;
+      const lines = getWrappedLines(ctx, verseText, maxTextWidth);
+
+      // --- ระบบคำนวณกึ่งกลางแนวตั้ง (เน้นเฉพาะข้อพระคัมภีร์ ไม่นำลายน้ำมาคำนวณ) ---
+      const topReserve = (watermarkText.trim() !== "") ? (110 * fontScale) : (60 * fontScale);
+      const bottomReserve = 80 * fontScale; 
+      
+      // หาจุดศูนย์กลางของพื้นที่ "ที่ว่างจริงๆ" (ระหว่างลายน้ำจนถึงเครดิตด้านล่าง)
+      const centerOfAvailableSpace = topReserve + ((h - topReserve - bottomReserve) / 2);
+      const textBlockHeight = (lines.length * lineHeight) + (30 * fontScale);
+
+      // จุดเริ่มต้นวาด (Y) เพื่อให้บล็อกข้อความทั้งหมดวางอยู่ตรงกลาง "พื้นที่ว่าง"
+      let baseCenterY = centerOfAvailableSpace - (textBlockHeight / 2) + (lineHeight * 0.8);
+      let customOffsetY = (posOffsetPercent / 100) * ((h - topReserve - bottomReserve) / 2.5);
+      let startY = Math.max(topReserve + (lineHeight * 0.6), baseCenterY + customOffsetY);
+
+
+      // --- วาดเครื่องหมายคำพูด (Quotation Mark) บังคับกึ่งกลางเสมอ ---
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.9)'; // สีทอง Amber
+      ctx.font = `bold ${actualFontSize * 1.2}px serif`;
+      const quoteWidth = ctx.measureText('“').width;
+      ctx.fillText('“', (w / 2) - (quoteWidth / 2), startY - (lineHeight * 0.6));
+
+
+      // --- วาดข้อความพระคัมภีร์หลักทีละบรรทัด (บังคับ X แมนนวล) ---
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `500 ${actualFontSize}px '${fontFamily}', sans-serif`;
+      
+      lines.forEach((line, index) => {
+        if (line.trim() !== "") {
+          const lineWidth = ctx.measureText(line).width;
+          let lineX = paddingX; // ค่าเริ่มต้น ชิดซ้าย
+          
+          if (textAlign === 'center') {
+            lineX = (w / 2) - (lineWidth / 2); // คำนวณให้อยู่กึ่งกลางเป๊ะ
+          } else if (textAlign === 'right') {
+            lineX = w - paddingX - lineWidth; // คำนวณให้อยู่ชิดขวาเป๊ะ
+          }
+          
+          ctx.fillText(line, lineX, startY + (index * lineHeight));
+        }
+      });
+
+
+      // --- วาดบรรทัดอ้างอิงพระคัมภีร์ สีทอง (บังคับ X แมนนวล) ---
+      const refY = startY + (lines.length * lineHeight) + (10 * fontScale);
+      const displayRef = verseRef.includes('THSV11') ? verseRef : `${verseRef} (THSV11)`;
+      
+      ctx.fillStyle = '#FBBF24'; 
+      ctx.font = `600 ${Math.round(actualFontSize * 0.75)}px '${fontFamily}', sans-serif`;
+      
+      const refWidth = ctx.measureText(`— ${displayRef}`).width;
+      let refX = paddingX; // ค่าเริ่มต้น ชิดซ้าย
+      
+      if (textAlign === 'center') {
+        refX = (w / 2) - (refWidth / 2);
+      } else if (textAlign === 'right') {
+        refX = w - paddingX - refWidth;
+      }
+      
+      ctx.fillText(`— ${displayRef}`, refX, refY);
+
+
+      // --- วาดเครดิต Footer (Bible.com) กึ่งกลางด้านล่างสุด ---
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+      ctx.font = `400 ${Math.round(16 * fontScale)}px 'Prompt', sans-serif`;
+      ctx.shadowBlur = 0;
+      
+      const footerText = 'Bible.com / YouVersion (THSV11)';
+      const footerWidth = ctx.measureText(footerText).width;
+      ctx.fillText(footerText, (w / 2) - (footerWidth / 2), h - (35 * fontScale));
+
+      updateCaptionPreview();
+    }
+
+    // ฟังก์ชันย่อย: แยกตัวอักษรภาษาไทยพร้อมสระ/วรรณยุกต์ ไม่ให้ขาดออกจากกัน
+    function getGraphemes(str) {
+      if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+        const segmenter = new Intl.Segmenter('th', { granularity: 'grapheme' });
+        return Array.from(segmenter.segment(str), s => s.segment);
+      }
+      return str.match(/[\u0E00-\u0E7F][\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]*|[^\u0E00-\u0E7F]/g) || Array.from(str);
+    }
+
+    // ฟังก์ชันย่อย: ตัดคำขึ้นบรรทัดใหม่ (รองรับการกด Enter \n ด้วยตนเอง และตัดช่องว่างซ่อนเร้น)
+    function getWrappedLines(context, text, maxWidth) {
+      if (!text) return [];
+      
+      const lines = [];
+      const paragraphs = text.split('\n'); // แบ่งพารากราฟตามที่ผู้ใช้เคาะ Enter
+
+      for (const paragraph of paragraphs) {
+          if (paragraph.trim() === "") {
+             lines.push(""); // เก็บค่าบรรทัดว่างไว้หากผู้ใช้เคาะเว้นระยะ
+             continue;
+          }
+          
+          const words = paragraph.split(' ');
+          let currentLine = "";
+
+          for (let i = 0; i < words.length; i++) {
+            const word = words[i];
+            if (word === "") continue; 
+
+            const wordWidth = context.measureText(word).width;
+
+            if (wordWidth > maxWidth) {
+              if (currentLine.trim()) {
+                lines.push(currentLine.trim());
+                currentLine = "";
+              }
+              const chars = getGraphemes(word);
+              for (let char of chars) {
+                const testLine = currentLine + char;
+                if (context.measureText(testLine).width <= maxWidth) {
+                  currentLine = testLine;
+                } else {
+                  if (currentLine.trim()) lines.push(currentLine.trim());
+                  currentLine = char;
+                }
+              }
+            } else {
+              const testLine = currentLine ? (currentLine + " " + word) : word;
+              if (context.measureText(testLine).width <= maxWidth) {
+                currentLine = testLine;
+              } else {
+                if (currentLine.trim()) lines.push(currentLine.trim());
+                currentLine = word;
+              }
+            }
+          }
+          if (currentLine.trim()) {
+            lines.push(currentLine.trim());
+          }
+      }
+      return lines;
+    }
+
+    // 🛠️ Action: Download/Share Image (ปรับปรุงใหม่เพื่อรองรับ iPad & iPhone)
+    async function downloadImage() {
+      const ref = document.getElementById('inputVerseRef').value || "verse";
+      const cleanRef = ref.replace(/[^a-zA-Z0-9ก-ฮ]/g, '_');
+      const filename = `bible-post-THSV11-${cleanRef}.png`;
+
+      try {
+        // หากเล่นบน iPad / iPhone (Safari) จะใช้ Web Share API เด้งเมนูขึ้นมาให้กด "Save Image" ได้เลย
+        if (navigator.share && navigator.canShare) {
+            canvas.toBlob(async (blob) => {
+                const file = new File([blob], filename, { type: "image/png" });
+                if (navigator.canShare({ files: [file] })) {
+                    try {
+                        await navigator.share({
+                            files: [file],
+                            title: 'Bible Post THSV11'
+                        });
+                        showToast("เปิดเมนูบันทึกรูปภาพเรียบร้อยแล้ว!");
+                    } catch (err) {
+                        // กรณีผู้ใช้กดปิดเมนู share
+                        console.log("Share cancelled", err);
+                    }
+                } else {
+                    triggerFallbackDownload(filename);
+                }
+            }, 'image/png');
+        } else {
+            // ระบบดาวน์โหลดปกติสำหรับ PC / คอมพิวเตอร์
+            triggerFallbackDownload(filename);
+        }
+      } catch (error) {
+         showToast("แนะนำ: ใช้ปลายนิ้วแตะค้างที่รูปภาพ แล้วเลือก 'บันทึกรูปภาพ' ได้เลยครับ");
+      }
+    }
+
+    // ฟังก์ชันดาวน์โหลดสำรองสำหรับ PC
+    function triggerFallbackDownload(filename) {
+        try {
+            const dataUrl = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = dataUrl;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast("ดาวน์โหลดรูปลงเครื่องเรียบร้อยแล้ว!");
+        } catch (e) {
+            showToast("โปรดแตะค้างที่รูปภาพแล้วเลือก 'บันทึกรูปภาพ' แทนครับ");
+        }
+    }
+
+    // Action: Copy Caption to Clipboard
+    function copyCaption() {
+      const captionText = document.getElementById('captionPreviewText').textContent;
+      
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(captionText).then(() => {
+          showToast("คัดลอกแคปชันลง Clipboard เรียบร้อยแล้ว!");
+        }).catch(() => fallbackCopy(captionText));
+      } else {
+        fallbackCopy(captionText);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast("คัดลอกแคปชันลง Clipboard เรียบร้อยแล้ว!");
+    }
+
+    // Display Notification Toast
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 3000);
+    }
+  </script>
 </body>
 </html>
+
+
